@@ -1,0 +1,58 @@
+{% macro progress(n, generated, approved, rejected) -%}
+{% set total = n or 1 %}
+<div class="bar" title="{{ approved or 0 }} approved · {{ generated or 0 }} to review · {{ rejected or 0 }} rejected · {{ n - (approved or 0) - (generated or 0) - (rejected or 0) }} not generated">
+  <span class="ok" style="width:{{ 100 * (approved or 0) / total }}%"></span><span class="gen" style="width:{{ 100 * (generated or 0) / total }}%"></span><span class="bad" style="width:{{ 100 * (rejected or 0) / total }}%"></span>
+</div>
+{%- endmacro %}
+
+{% macro pager(page, pages, params) -%}
+{% if pages > 1 %}
+<div class="pager">
+  {% if page > 1 %}<a href="?{{ qs(params, page=page-1) }}">‹ Prev</a>{% endif %}
+  <span>Page {{ page }} / {{ pages }}</span>
+  {% if page < pages %}<a href="?{{ qs(params, page=page+1) }}">Next ›</a>{% endif %}
+</div>
+{% endif %}
+{%- endmacro %}
+
+{% macro line_row(l, show_character=False, scene=False) -%}
+<div class="line status-{{ l.status }}" data-id="{{ l.id }}" data-take="{{ l.take.id if l.take else '' }}">
+  <div class="play">
+    {% if l.take %}
+      <button class="btn play-btn" data-src="/audio/take/{{ l.take.id }}" title="Play (space)">▶</button>
+      <span class="dur">{{ '%.1f'|format(l.take.duration or 0) }}s</span>
+    {% else %}
+      <button class="btn play-btn" disabled title="Not generated yet">▶</button>
+    {% endif %}
+  </div>
+  <div class="body">
+    <div class="meta">
+      {% if show_character %}<a class="who" href="/c/{{ l.slug }}">{{ l.character }}</a>{% endif %}
+      <span class="pill status">{{ l.status }}</span>
+      <span class="pill kind">{{ l.kind }}</span>
+      {% if l.source and l.source != 'text' %}<span class="pill src src-{{ l.source }}" title="How the speaker was identified">{{ l.source }}</span>{% endif %}
+      {% if l.speakers and l.speakers != l.character %}<span class="muted small">shown as {{ l.speakers }}</span>{% endif %}
+      {% for k, v in l.emotion_dict.items() %}<span class="pill emo">{{ k }} {{ '%.1f'|format(v) }}</span>{% endfor %}
+      {% if l.occurrences > 1 %}<span class="muted small" title="{{ l.paths|join('\n') }}">used {{ l.occurrences }}×</span>{% endif %}
+      {% if scene and l.t_page %}<span class="muted small">page {{ l.t_page }}</span>{% endif %}
+      <span class="muted small id" title="{{ l.paths|join('\n') }}">{{ (l.t_path if scene else (l.paths[0] if l.paths else '')) }}</span>
+    </div>
+    <div class="text">{{ l.text }}</div>
+    {% if l.spoken_text != l.text and not l.text.startswith(l.spoken_text) %}<div class="spoken">🔊 {{ l.spoken_text }}</div>{% endif %}
+    {% if l.note %}<div class="note">📝 {{ l.note }}</div>{% endif %}
+    {% if l.take and (l.take.wer is not none or l.take.similarity is not none) %}
+      <div class="qc small muted">
+        {% if l.take.wer is not none %}WER {{ '%.0f'|format(100 * l.take.wer) }}%{% endif %}
+        {% if l.take.similarity is not none %} · voice match {{ '%.2f'|format(l.take.similarity) }}{% endif %}
+        {% if l.take.asr_text %} · heard: “{{ l.take.asr_text }}”{% endif %}
+      </div>
+    {% endif %}
+  </div>
+  <div class="actions">
+    <button class="btn ok act" data-status="approved" title="Approve (A)" {% if not l.take %}disabled{% endif %}>✔</button>
+    <button class="btn bad act" data-status="rejected" title="Reject with note (R)">✖</button>
+    <button class="btn gen-btn" title="Generate a new take (G)">↻</button>
+    {% if l.take_count > 1 %}<span class="muted small">{{ l.take_count }} takes</span>{% endif %}
+  </div>
+</div>
+{%- endmacro %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "_macros.html" import progress %}
+{% block content %}
+<section class="summary">
+  <div class="stat"><b>{{ totals.characters }}</b><span>characters</span></div>
+  <div class="stat"><b>{{ totals.cast }}</b><span>with a voice</span></div>
+  <a class="stat" href="/?cast=auto"><b>{{ totals.auto }}</b><span>auto-cast</span></a>
+  <div class="stat"><b>{{ '{:,}'.format(totals.lines) }}</b><span>recordings</span></div>
+  <div class="stat"><b>{{ '{:,}'.format(totals.files) }}</b><span>voice files in game</span></div>
+  <div class="stat"><b>{{ '{:,}'.format(totals.generated or 0) }}</b><span>to review</span></div>
+  <div class="stat"><b>{{ '{:,}'.format(totals.approved or 0) }}</b><span>approved</span></div>
+  <div class="stat"><b>{{ '{:,}'.format(totals.rejected or 0) }}</b><span>rejected</span></div>
+  <div class="stat wide">{{ progress(totals.lines, totals.generated, totals.approved, totals.rejected) }}<span>overall</span></div>
+</section>
+
+<form class="filters" method="get">
+  <input type="search" name="q" placeholder="Search character…" value="{{ params.q or '' }}">
+  <select name="tier">
+    <option value="">All tiers</option>
+    {% for t in tiers %}<option value="{{ t }}" {% if params.tier == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+  </select>
+  <select name="cast">
+    <option value="">Voice: any</option>
+    <option value="yes" {% if params.cast == 'yes' %}selected{% endif %}>Has a voice</option>
+    <option value="no" {% if params.cast == 'no' %}selected{% endif %}>No voice yet</option>
+    <option value="manual" {% if params.cast == 'manual' %}selected{% endif %}>Cast by you</option>
+    <option value="auto" {% if params.cast == 'auto' %}selected{% endif %}>Auto-cast</option>
+    <option value="shared" {% if params.cast == 'shared' %}selected{% endif %}>Shares another voice</option>
+  </select>
+  <select name="sort">
+    <option value="tier">Sort: importance</option>
+    <option value="lines" {% if params.sort == 'lines' %}selected{% endif %}>Sort: most lines</option>
+    <option value="name" {% if params.sort == 'name' %}selected{% endif %}>Sort: name</option>
+  </select>
+  <button class="btn">Filter</button>
+  <span class="muted">{{ chars|length }} shown</span>
+</form>
+
+<div class="grid">
+{% for c in chars %}
+  <a class="card tier-{{ c.tier }}" href="/c/{{ c.slug }}">
+    <div class="card-head">
+      <span class="name">{{ c.name }}</span>
+      <span class="pill tier">{{ c.tier }}</span>
+    </div>
+    <div class="card-voice">
+      {% if c.voice_name %}
+        <button class="btn play-btn small-btn" data-src="/audio/voice/{{ c.slug }}" onclick="event.preventDefault()">▶ voice</button>
+        {% if c.cast_by == 'auto' %}<span class="pill auto" title="Voice picked automatically, not by you">auto</span>{% endif %}
+        {% if c.voice_name != c.slug %}<span class="pill shared" title="Uses the voice of {{ owners.get(c.voice_name, c.voice_name) }}">= {{ owners.get(c.voice_name, c.voice_name) }}</span>{% endif %}
+      {% elif c.cast_status == 'candidates' %}
+        <span class="pill warn">candidates ready</span>
+      {% else %}
+        <span class="pill muted">no voice yet</span>
+      {% endif %}
+      {% if c.battle_only %}<span class="pill muted">battle</span>{% endif %}
+    </div>
+    <div class="card-stats muted small">{{ c.lines }} lines · {{ '{:,}'.format(c.words) }} words{% if c.occurrences != c.lines %} · {{ c.occurrences }} files{% endif %}</div>
+    {{ progress(c.lines, c.generated, c.approved, c.rejected) }}
+    {% if c.shown_as and c.shown_as != c.name %}<div class="muted small ellipsis">shown as: {{ c.shown_as }}</div>{% endif %}
+  </a>
+{% endfor %}
+</div>
+{% endblock %}

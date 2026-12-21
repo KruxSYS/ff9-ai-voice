@@ -1,0 +1,484 @@
+name	mode	value
+Zorn	voice	Male jester, about 40, squeaky nasal high-pitched voice, sing-song, fawning and panicky, comedic court clown, slightly theatrical British accent
+Thorn	voice	Male jester, about 40, nasal reedy voice a little lower than his twin, sing-song, scheming and fawning, speaks with odd inverted word order, comedic, slightly theatrical British accent
+Lani	voice	Female bounty hunter, about 25, strong husky alto, brash, confident and aggressive, tough fighter, sarcastic, rough edges
+Girl	voice	Young woman, about 17, light clear soprano, polite, friendly and curious, natural relaxed delivery
+Four-armed Man	voice	Male, about 45, booming gravelly baritone, boastful swaggering warrior, hearty laugh, theatrical, a bit goofy
+Black Mage No. 288	voice	Small artificial black mage, soft gentle hollow voice, calm and thoughtful, leader, wise but innocent, slow deliberate speech, slightly ethereal
+Minister Artania	voice	Male court minister, about 60, calm dignified baritone, precise formal diction, patient and slightly weary, loyal advisor, refined accent
+Old Man	voice	Elderly man, about 75, thin raspy voice, slow and wise, mysterious, speaks in a hushed knowing way
+Kupo	voice	Moogle, cute small creature, bright high-pitched male voice, friendly and bubbly, eager to help, says kupo often
+Fat Chocobo	voice	Huge chubby chocobo, deep warm jolly voice, slow and lazy, wise and kind, big round sound
+Mogmi	voice	Female moogle, cute small creature, sweet high-pitched voice, cheerful and gentle, a little shy
+Ruby	voice	Young woman, about 22, actress, feisty and sassy, strong Southern US accent, warm bright voice, says reckon and tarnation, playful
+Moogle (female)	voice	Female moogle, cute small creature, soft high-pitched voice, warm and helpful, bubbly
+Ramuh	voice	Ancient wise eidolon, very old man, deep resonant calm voice, slow storyteller cadence, gentle authority, echoing
+Puck	voice	Burmecian boy prince, about 11, energetic cocky child voice, mischievous and loud, bratty but brave
+Stiltzkin	voice	Moogle traveler and merchant, cute creature, mid-high male voice, laid-back and cheerful, worldly, friendly salesman
+Ragtime Mouse	voice	Quizmaster creature, mouse in a top hat, squeaky high voice, flamboyant game show host, peppy and theatrical
+Hilda	voice	Woman, about 40, queen consort, elegant warm mezzo, refined and graceful, dry wit, gentle but firm
+Morrison	voice	Moogle, cute small creature, slightly lower male moogle voice, steady and dependable, friendly
+Morrid	voice	Elderly man, about 70, retired scholar, kindly soft-spoken, gentle rural drawl, humble and warm
+Attendant	voice	Male station attendant, about 35, clear polite tenor, helpful and professional, upbeat customer-service tone
+Zenero	voice	Male, about 35, dim-witted brute, thick dopey baritone, loud and blustering, comedic, Alexandrian guard
+Alleyway Jack	voice	Male, about 30, street-smart card game teacher, friendly tenor, patient explainer, casual and upbeat
+Elite Guard	voice	Male soldier, about 30, firm clear baritone, disciplined and formal, Lindblum royal guard, by-the-book
+Prison Cage	skip	battle text attributed to the cage is mostly system or party lines; needs speaker review
+Rat Kid	alias	Puck
+Guard	voice	Male guard, about 35, gruff baritone, stern and suspicious, shouts orders, no-nonsense
+Quale	voice	Qu creature, old master chef, deep wobbly voice, heavy breathing, broken grammar, gluttonous and sage-like, eccentric
+Man	voice	Man, about 40, ordinary townsman, friendly average baritone, relaxed and chatty
+Scholar	voice	Male scholar, about 45, soft precise tenor, bookish and polite, slightly absent-minded
+Treasure Hunter	voice	Male treasure hunter, about 35, eager rough voice, excitable and greedy, adventurous
+Dutiful Daughter Slai	voice	Girl, about 12, bright firm child voice, protective and stubborn, rural American accent
+Grandma Pickle	voice	Old woman, about 75, crackly cheerful voice, chatty street vendor, stubborn, folksy
+Card Game Usher	voice	Male announcer, about 40, booming theatrical showman voice, enthusiastic and grandiose, posh flair
+Conductor	voice	Male cable car conductor, about 50, cheerful gravelly voice, friendly and sleepy, working-class
+Benero	voice	Male, about 35, dim-witted brute, thick dopey voice slightly higher than his brother, loud and excitable, comedic, Alexandrian guard
+Burmecian Soldier Dan	voice	Male Burmecian soldier, about 30, earnest firm tenor, brave and protective, emotional
+Innkeeper Hal	voice	Male innkeeper, about 50, worried gruff voice, tired and conflicted, rural American accent
+Choco	voice	Chocobo bird, young and lively, bright chirpy bird-like voice, eager and loyal, playful squawks
+Old Lady	voice	Old woman, about 80, scratchy grumpy voice, impatient and sharp-tongued, rural accent
+Part-time Worker Mary	voice	Young woman, about 19, cheerful bright voice, friendly shop worker, bubbly
+Epitaph	voice	Eerie stone mirror monster, hollow echoing voice, cold and uncanny, mimicking and menacing
+Nobleman	voice	Male noble, about 55, haughty posh British accent, snobbish and bored, upper-class drawl
+Quan	voice	Elderly Qu, wise old master, slow wobbly deep voice, broken grammar, serene and gentle, heavy breathing
+Young Man	voice	Young man, about 22, light friendly tenor, casual and good-natured, rural American accent
+Chocobo Gold	voice	Golden chocobo bird, proud melodic chirpy voice, regal and calm, bird-like
+Gimme Cat	voice	Friendly cat monster, playful whiny feline voice, greedy and pouty, says meow, childish
+Short Guard	voice	Male guard, about 30, slightly high nasal voice, officious and fussy, rule-follower
+Bishop	voice	Male bishop, about 60, cold arrogant baritone, condescending and pious, slow
+Burmecian Soldier	voice	Male Burmecian soldier, about 35, weary earnest baritone, loyal and humble, formal
+Forest Oracle Kildea	voice	Female Cleyran oracle, about 40, serene soft voice, formal and graceful, calm and devout
+Fratley	voice	Male dragon knight, about 25, gentle noble tenor, earnest and kind, quiet strength, slightly distant
+Jabberwock	voice	Friendly dragon monster, deep goofy voice, greedy and childish, playful
+Ladybug	voice	Friendly bug monster, tiny high squeaky voice, excitable and childish, cute
+Nymph	voice	Friendly fairy monster, airy light female voice, whimsical and pouty, sing-song
+Red-headed Man	alias	Amarant
+Yeti	voice	Friendly yeti monster, big hoarse rumbling voice, simple and childish, enthusiastic
+Armodullahan	voice	Friendly armored monster, deep metallic hollow voice, simple and childish, polite
+Cactuar	voice	Friendly cactus monster, small zippy high voice, hyperactive and childish
+Feather Circle	voice	Friendly bird monster, breathy fluttery voice, flighty and childish
+Garuda	voice	Friendly bird monster, sharp shrill voice, haughty but childish
+Ghost	voice	Friendly ghost monster, wispy echoing voice, spooky but sweet and childish
+Mu	voice	Friendly squirrel monster, tiny chittering voice, shy and childish
+Yan	voice	Friendly sheep monster, soft woolly bleating voice, sleepy and childish
+Zombie	voice	Friendly zombie monster, slow groaning raspy voice, dopey and childish
+Natalie	voice	Young noblewoman, about 20, prim posh British accent, haughty but playful, elegant soprano
+Hippolady	voice	Large hippo woman, deep round jolly voice, motherly and polite, slow
+Old Woman	voice	Old woman, about 70, soft creaky voice, kind seamstress, gentle and patient
+Worker	voice	Male worker, about 35, rough cheerful baritone, practical, working-class American accent
+Kal	voice	Male Burmecian soldier, about 25, strained tenor, wounded and brave, earnest
+Adventurer	voice	Male adventurer, about 30, confident easygoing voice, cheerful card player
+Aviator	voice	Male aviator, about 30, enthusiastic tenor, airship nerd, proud and excitable
+Erin	voice	Female airship pilot, about 22, clear confident voice, professional and friendly, brisk
+Queen Stella	voice	Rich eccentric noblewoman, about 50, theatrical posh British accent, flamboyant and generous, grand
+Shopkeeper	voice	Middle-aged shopkeeper, about 50, worried but warm voice, chatty, plain accent
+Bunce	voice	Boy, about 11, energetic cheeky voice, proud member of the gang, excitable
+Crew Member	voice	Male airship crew member, about 25, polite eager voice, helpful and quick
+Fish Man	voice	Fish-like man, about 50, wet burbling voice, apologetic and timid, polite
+Tall Guard	voice	Male guard, about 35, deep slow baritone, laid-back and dim, friendly
+Burmecian Girl	voice	Burmecian girl, about 9, high trembling child voice, scared and angry, tearful
+GenomeA	voice	Genome, artificial being, flat emotionless monotone, androgynous young voice, precise and detached
+Hippaul	voice	Young hippo boy, about 10, chubby slow voice, cheerful and simple, giggly
+Moco	voice	Moogle, cute small creature, gentle high-pitched male voice, earnest and loyal, kupo
+Waitress	voice	Female waitress, about 25, sassy bright voice, busy and blunt
+Wei	voice	Burmecian woman, about 30, anxious urgent voice, protective mother, emotional
+Alexandrian GirlB	voice	Girl, about 10, sweet eager child voice, British accent, giggly
+Black Mage No. 163	voice	Small artificial black mage, soft hollow voice, curious and earnest, bookish, slightly robotic innocence
+Black Waltz No. 3	voice	Artificial black mage assassin, harsh metallic menacing voice, arrogant, cackling, echoing
+Breireicht, Pluto Knight VI	voice	Male knight, about 30, lazy sleepy voice, sighs a lot, British accent
+GenomeC	voice	Genome, artificial being, flat emotionless monotone, soft androgynous voice, puzzled and literal
+Haagen, Pluto Knight VIII	voice	Male knight, about 35, loud zealous voice, eager to fight, shouts, British accent
+Little Girl	alias	Eiko
+Mikoto	voice	Young girl genome, about 14, cool quiet flat voice, reserved and serious, faint warmth underneath
+Pasty Yacha	voice	Boy, about 9, rowdy loud child voice, bratty and pushy, rural American accent
+Valia Pira	skip	battle system messages (energy charging), not speech
+Alice	voice	Young woman, about 20, gentle kind voice, helpful nurse type, warm
+Artemicion	voice	Moogle mail carrier, cute flying creature, quick hurried high-pitched voice, diligent and busy
+Auctioneer	voice	Male auctioneer, about 45, fast-talking booming voice, energetic and dramatic, rapid patter
+Black Mage No. 33	voice	Small artificial black mage, soft hollow voice, protective and emotional, earnest
+Bratty Marin	voice	Girl, about 8, high bratty child voice, bossy and curious, rural American accent
+Mog	voice	Female moogle, Eiko's companion, sweet high-pitched voice, caring and worried, cute
+Noblewoman	voice	Noblewoman, about 45, posh British accent, haughty and gracious, refined
+Thug	voice	Male thug, about 30, gravelly sleazy voice, rough street accent, menacing chuckle
+Alexandrian Officer	voice	Male officer, about 40, stern commanding baritone, impatient, British accent
+Boy	voice	Boy, about 10, earnest bright child voice, polite, British accent
+Bryan Rootrunner	voice	Dwarf boy, about 10, high cheeky child voice, thick Scottish accent, playful
+Chimomo	voice	Moogle, cute small creature, timid soft high-pitched voice, worried and gentle
+Lowell	voice	Male stage star, about 28, charming smooth baritone, suave and dreamy, heartthrob actor
+Lucella	voice	Girl, about 11, confident bossy child voice, British accent, sweet
+Ticketmaster	voice	Male ticket clerk, about 55, kindly gruff voice, fatherly, British accent
+Tom	voice	Boy, about 8, sweet shy child voice, loves his cat, British accent
+Black Mage No. 111	voice	Small artificial black mage, hollow voice, defensive and suspicious, blunt
+Card Seller	voice	Male vendor, about 45, loud hawker voice, salesman patter, friendly
+Cornelia	alias	Ruby
+Dante the Signmaker	voice	Male craftsman, about 40, lazy laid-back voice, grumbling, working-class British accent
+David Heavenguard	voice	Dwarf priest, about 55, warm deep voice, thick Scottish accent, kindly and fussy
+Genero	voice	Male, about 30, thoughtful brute, thick voice but calmer and smarter than his brothers, comedic
+Officer	voice	Young male officer, about 25, eager admiring tenor, proud and polite
+Engineer Zebolt	voice	Elderly male engineer, about 65, gruff absent-minded voice, brilliant tinkerer, mumbling
+King of Burmecia	voice	Old Burmecian king, about 70, gruff weary regal voice, proud and stubborn
+Mick	voice	Young man, about 20, chatty friendly tenor, excitable theater fan, British accent
+Moguta	voice	Moogle, cute small creature, high cheerful male voice, food-loving, kupo
+Shopkeeper Eve	voice	Young woman, about 20, perky shopkeeper, bright friendly voice, rural American accent
+Black Mage No.	alias	Black Mage No. 163
+Burmecian Refugee Learie	voice	Burmecian woman, about 35, frightened tremulous voice, grieving, soft
+Chief Engineer	voice	Male engineer, about 45, confident practical baritone, proud of his work
+Cleyran High Priest	voice	Elderly Cleyran high priest, about 70, solemn serene deep voice, slow and devout, wise
+Flower Maiden Sharon	voice	Young Cleyran maiden, about 18, soft melodic voice, polite and gentle, easily startled
+Margaret Miller	voice	Dwarf woman, about 40, loud bossy voice, thick Scottish accent, scolding and warm
+Mario	voice	Boy, about 12, cocky card-playing kid, bright confident voice
+Mocha	voice	Moogle, cute small creature, eager high-pitched male voice, tidy and diligent, kupo
+Part-time Worker Jeff	voice	Young man, about 21, friendly mellow voice, easygoing and slightly hapless
+Qu	voice	Qu creature, elderly master, deep wobbly voice, broken grammar, wistful and gentle, heavy breathing
+Black Mage No. 56	voice	Small artificial black mage, hollow halting voice, searching for words, melancholy and gentle
+Black Waltz 2	alias	Black Waltz No. 2
+Boatman	voice	Male boatman, about 45, rough gravelly voice, streetwise, working-class British accent
+Card Freak Gon	voice	Male, about 30, intense nerdy voice, obsessive card enthusiast
+Momatose	voice	Moogle, cute small creature, gentle high-pitched male voice, worried cook, kupo
+Monty	voice	Moogle, cute small creature, lively high-pitched male voice, impressed and chatty, kupo
+Red Mage	voice	Female red mage adventurer, about 30, loud indignant voice, hot-tempered and demanding
+Richard Watchman	voice	Dwarf guard, about 45, gruff deep voice, thick Scottish accent, stubborn and loyal
+Wayne	voice	Male shopkeeper, about 40, brusque busy voice, grumpy but fair, American accent
+Ashley	voice	Male barman, about 35, smooth tired voice, wry, working-class British accent
+Chocobo Navy	voice	Navy chocobo bird, smooth calm chirpy voice, steady and wise, bird-like
+Maggie	voice	Young woman, about 23, ambitious brisk voice, busy and opinionated, British accent
+Marsha	voice	Girl, about 8, sweet wistful child voice, misses her father
+Mayor Kapu	voice	Male village mayor, about 55, curt nervous voice, secretive and grumpy, rural American accent
+Merchant	voice	Male merchant, about 50, friendly smooth salesman voice, worldly
+Pigeon Lover	voice	Elderly man, about 75, gentle content voice, slow and peaceful
+Self-proclaimed Artist Michael	voice	Young male artist, about 24, excitable dramatic tenor, passionate and flighty
+Aspiring Artist Michael	alias	Self-proclaimed Artist Michael
+Struggling Artist Michael	alias	Self-proclaimed Artist Michael
+Tour Guide	voice	Male trumpeter and tour guide, about 35, bright upbeat voice, chatty showman, British accent
+Weimar, Pluto Knight VII	voice	Male knight, about 30, earnest shouting voice, dutiful, a bit clumsy, British accent
+Wendy Grocer	voice	Dwarf woman, about 35, cheerful brisk voice, thick Scottish accent, proud shopkeeper
+Grandpa	voice	Elderly man, about 70, grumpy teasing voice, gruff and blunt, American accent
+Guy Doing Research	voice	Male researcher, about 35, nerdy excitable voice, obsessive and fast-talking
+Ilia	voice	Young woman, about 18, kind bright voice, polite, British accent
+Laudo, Pluto Knight IV	voice	Male knight, about 25, whiny reluctant voice, wants to quit, timid, British accent
+Lindblum Soldier	voice	Male soldier, about 28, tired bitter voice, disillusioned, American accent
+Ryan	voice	Young man, about 22, casual indecisive voice, friendly, American accent
+Synthesist	voice	Elderly male craftsman, about 65, warm kindly voice, devoted husband, British accent
+Torres	voice	Male blacksmith, about 60, loud gruff baritone, demanding teacher, working-class American accent
+Youth	voice	Young man, about 20, curious friendly voice, plain-spoken, a bit nervous
+Barkeep	voice	Male barkeep, about 50, low gravelly voice, terse and unimpressed
+Black Mage No. 123	voice	Small artificial black mage, hollow voice, wonder-filled and curious, innocent questions
+Black Mage No. 234	voice	Small artificial black mage, hollow voice, nervous stutter, shy innkeeper, polite
+Blutzen, Pluto Knight II	voice	Male knight, about 35, steady deadpan voice, resigned, British accent
+Bobo	voice	Male pub owner, about 50, deep grumbly voice, gruff but friendly, knows everyone
+Burmecian Kid Adam	voice	Burmecian boy, about 9, high whiny child voice, impatient and loud
+Burmecian Kid Jack	voice	Burmecian boy, about 10, excited child voice, bold and name-calling
+Chocobo Red	voice	Red chocobo bird, sharp lively chirpy voice, quick and confident, bird-like
+Crista	voice	Woman, about 30, dreamy wistful voice, sighs, rural American accent
+Doug	voice	Male shopkeeper, about 40, cheerful upbeat voice, friendly, British accent
+Drunk	voice	Male drunk, about 45, slurred raspy voice, belligerent and sloppy
+Father	voice	Male father, about 40, proud boastful voice, eager gambler
+Female Red Mage	voice	Female red mage, about 25, bored sarcastic voice, complaining, casual
+Kohel, Pluto Knight III	voice	Male knight, about 25, high nervous voice, cowardly and whiny, cries easily, British accent
+Locke	voice	Elderly man, about 75, nostalgic warm voice, rascally storyteller, chuckles
+Marco	voice	Man, about 35, calm friendly voice, easygoing, relaxed
+Matthew Watchman	voice	Dwarf guard, about 35, firm loud voice, thick Scottish accent, suspicious and stubborn
+Night Oracle Donnegan	voice	Male Cleyran oracle, about 45, wry calm voice, dry humor, serene and formal
+Ovenmeister	voice	Qu chef, deep wobbly voice, broken grammar, heavy breathing, proud and fiery cook
+Pointy-Hat Boy	alias	Vivi
+Retired Boatman	voice	Elderly man, about 75, toothless lisping slurred voice, chatty old geezer, working-class British accent
+Sales Clerk	voice	Female clerk, about 25, flustered snappy voice, apologetic, quick-tempered
+Sand Oracle Satrea	voice	Female Cleyran oracle, about 35, calm reverent voice, devout and gentle, formal
+Shamis Gatekeeper	voice	Dwarf gatekeeper, about 50, gruff jovial voice, thick Scottish accent, firm
+Snot-nosed Gudo	voice	Boy, about 8, sniffly eager child voice, curious and excited, rural American accent
+Tree Oracle Wylan	voice	Male Cleyran oracle, about 30, calm clear voice, formal messenger, serene
+Water Maiden Shannon	voice	Young Cleyran maiden, about 20, gentle curious voice, soft and polite
+Black Mage No. 192	voice	Small artificial black mage, hollow voice, cheerful proud shopkeeper, innocent
+Cymbalist	voice	Male musician, about 35, irritable proud voice, theatrical, British accent
+Fan Club Chairman	voice	Young woman, about 22, bossy shrill voice, devoted fan club leader, excitable
+Fire Guard	voice	Fire guardian monster, harsh crackling menacing voice, arrogant and fierce
+Harold Pathknower	voice	Dwarf man, about 50, hearty friendly voice, thick Scottish accent, helpful and wordy
+Honorable Lady	voice	Noblewoman, about 40, gracious posh British accent, flowery and confident
+Jenny Greeter	voice	Dwarf woman, about 25, bright welcoming voice, thick Scottish accent, cheerful
+Joanna	voice	Girl, about 7, high playful child voice, cries easily
+Justin	voice	Boy, about 12, self-important secretive voice, leader of the kids' vigilantes, dramatic
+Lindblum Officer	voice	Male officer, about 40, crisp formal baritone, informative, dutiful
+Member No. 3	voice	Young woman, about 20, dreamy lovestruck voice, swooning fan, sighs
+Moon Maiden Claire	voice	Young Cleyran maiden, about 20, serene melodic voice, gracious and wise
+Nikolai	voice	Man, about 35, friendly worldly voice, chatty, British accent
+Servant	voice	Female servant, about 30, polite proper voice, formal and calm, British accent
+Young Nobleman	voice	Young nobleman, about 25, smug lazy posh British accent, bored
+Black Mage No. 24	voice	Small artificial black mage, hollow childlike voice, simple and blunt, innocent
+Black Waltz No. 2	voice	Artificial black mage assassin, harsh nasal echoing voice, cackling and arrogant, sorcerer
+Card Freak	voice	Male, about 25, nerdy enthusiastic voice, lectures about cards
+Chef	voice	Male chef, about 45, hearty jovial voice, busy and proud
+Dragoos	voice	Male shopkeeper, about 40, sly greedy voice, scheming merchant
+Drummer	voice	Male drummer, about 30, cocky boisterous voice, then scared, theatrical
+Eisha	voice	Woman, about 35, warm welcoming voice, friendly shop owner, rural American accent
+Female Crew Member	voice	Young woman, about 23, quiet modest voice, proud pilot, gentle
+Flower Girl	voice	Young woman, about 20, soft sentimental voice, respectful, British accent
+Lilian	voice	Female waitress, about 26, sharp impatient voice, sarcastic
+Male Red Mage	voice	Male red mage, about 30, gloomy mopey voice, lovesick
+Old Margaret	voice	Old woman, about 80, chatty nostalgic voice, slow and warm
+Onionmeister	voice	Qu chef, deep wobbly voice, broken grammar, teary-eyed and dramatic cook
+Pluto Knight	voice	Male knight, about 25, panicky eager voice, stammering, British accent
+Thomas	voice	Male nobleman, about 40, exasperated amused voice, jealous husband, posh
+Tom’s Mother	voice	Woman, about 35, worried motherly voice, kind, British accent
+Trance Kuja	alias	Kuja
+Umaeda	voice	Elderly man, about 65, relaxed easygoing voice, takes it slow
+Violinist	voice	Male violinist, about 40, polite refined voice, artistic and sensitive, British accent
+Woman	alias	Hilda
+Barbara Gibgab	voice	Dwarf woman, about 45, gossipy sharp voice, thick Scottish accent, nosy
+Black Mage No. 12	voice	Small artificial black mage, hollow detached voice, eerie calm, questioning
+Black Mage No. 144	voice	Small artificial black mage, hollow frightened voice, timid and shaky
+Burmecian Soldier Doyle	voice	Male Burmecian soldier, about 35, relieved warm voice, loyal and steady
+Card Boy	voice	Boy, about 10, admiring excited voice, eager to learn
+Carpenter	voice	Male carpenter, about 40, gruff blunt voice, working-class
+Dojebon, Pluto Knight V	voice	Male knight, about 40, nervous dutiful voice, bumbling, British accent
+Female Adventurer	voice	Female adventurer, about 28, confident casual voice, friendly
+Grandma Potpourri	voice	Old woman, about 75, sweet sales-pitch voice, chatty and kind
+Granin Miller	voice	Dwarf man, about 40, defensive whiny voice, thick Scottish accent, henpecked
+Gus	voice	Male traveler, about 40, excited storyteller voice, homesick father
+Hades	voice	Ancient demon lord, very deep booming echoing voice, grand and menacing, slow and regal
+Hippaul (Level )	alias	Hippaul
+Honorable Lord	voice	Nobleman, about 45, smooth amused posh British accent, polite
+Librarian	voice	Male librarian, about 35, quiet soft-spoken voice, patient and fussy
+Michelle	voice	Young woman, about 22, impatient waiting voice, friendly, British accent
+Moogle Man	voice	Man in a moogle costume, about 35, muffled grumpy voice, clumsy, comedic
+Mullenkedheim, Pluto Knight IX	voice	Male knight, about 30, whiny hungry voice, lazy, British accent
+Robert Dogherder	voice	Dwarf boy, about 9, suspicious high voice, thick Scottish accent, wary
+Supervisor	voice	Male supervisor, about 50, proud determined voice, civic leader, rallying
+Taharka	voice	Monstrous guardian beast, deep grinding mechanical growl, menacing and broken
+Trude	voice	Man, about 30, enthusiastic friendly voice, rural American accent
+Uzu	voice	Male fighter, about 28, confident boastful voice, competitive
+Weaponsmith	voice	Male weaponsmith, about 55, bitter grumbling voice, envious
+Yaff	voice	Young man, about 25, lazy flirty voice, slacker guard, rural American accent
+Young Lady	voice	Young woman, about 24, chatty cheerful voice, tourist, friendly
+Black Mage No. 189	voice	Small artificial black mage, hollow thoughtful voice, observant and explanatory
+Black Mage No. 32	voice	Small artificial black mage, hollow alarmed voice, defensive and loud
+Burmecian Soldier Gray	voice	Male Burmecian soldier, about 30, joyful but grieving voice, warm and earnest
+Craftsman	voice	Male craftsman, about 40, relaxed easygoing voice, plain-spoken
+Dark Phantom	voice	Ghost card master, booming echoing distorted voice, dramatic and spooky
+Defense Phantom	voice	Ghost card master, hollow echoing voice, proud and haughty
+Derek Stonehammer	voice	Dwarf man, about 45, hearty appreciative voice, thick Scottish accent
+Dishmeister	voice	Qu chef, deep wobbly voice, broken grammar, calm and content
+Earth Guard	voice	Earth guardian monster, deep rumbling menacing voice, slow and heavy
+Eggmeister	voice	Qu chef, wobbly voice, broken grammar, cheerful and proud
+Elena	voice	Woman, about 30, warm worried voice, caring wife, American accent
+Engineer	voice	Male engineer, about 35, angry bitter voice, vengeful, intense
+Industrial District Engineer	voice	Male engineer, about 40, optimistic determined voice, practical
+Innkeeper	voice	Male innkeeper, about 45, polite businesslike voice, friendly
+Jobless Jeff	alias	Part-time Worker Jeff
+Kelley Fingerwaver	voice	Dwarf priest, about 50, chatty friendly voice, thick Scottish accent
+Lady with an Apron	voice	Woman, about 45, gentle storytelling voice, kind and calm
+Marian	voice	Noblewoman, about 35, fussy snobbish voice, critical, posh
+Marolo	voice	Male worker, about 35, opinionated loud voice, argumentative
+Master Phantom	voice	Ghost card master, ancient echoing voice, calm and grand
+Necron	voice	Cosmic entity of death, deep layered echoing voice, emotionless and ancient, slow and absolute
+Noble Lady	voice	Noblewoman, about 50, shrill disgusted posh British accent, snobbish
+Old Man with a Cane	voice	Elderly man, about 80, shaky excited voice, cheerful
+Olivier	voice	Boy, about 10, teasing cheeky child voice
+Rare Phantom	voice	Ghost card master, female, ethereal echoing voice, imperious empress
+Rita	voice	Woman, about 30, gushing excited voice, starstruck fan
+Slai’s Father	voice	Man, about 45, firm protective voice, rural American accent
+Strong Phantom	voice	Ghost card master, warrior, booming echoing voice, proud and bold
+Tiffany	voice	Girl, about 12, upset worried child voice, sulky
+Wimpy Guy	voice	Young man, about 25, sickly nasal coughing voice, whiny and snide
+Woman at the Counter	alias	Freya
+„♂	skip	garbled battle text (battle 238), not speech
+(party member)	skip	party reactions to Eiko's summon; speaker depends on the party, needs script review
+Bomb	skip	battle lines quoting several party members; needs speaker review
+Plant Brain	skip	battle lines quoting party members (Blank); needs speaker review
+Deathguise	skip	battle lines quoting Kuja; needs speaker review
+Gnoll	skip	party reaction line, needs speaker review
+Ochu	skip	party reaction line, needs speaker review
+Troll	skip	party reaction line, needs speaker review
+Amdusias	skip	Pandemonium rescue line said by a party member; needs speaker review
+Abadon	skip	Memoria rescue line said by a party member; needs speaker review
+Shell Dragon	skip	Memoria rescue line said by a party member; needs speaker review
+Weimar	skip	battle line quoting Weimar and others; needs speaker review
+Ozma	skip	battle system message, not speech
+Vepal	skip	battle system message, not speech
+Drakan	skip	battle system message, not speech
+Ralvuimago	skip	battle system message, not speech
+Soulcage	skip	battle system message, not speech
+Frog Male	skip	system message (caught a frog), not speech
+OglopA	skip	system message (caught an oglop), not speech
+Frog Baby	skip	system message, not speech
+Dog	skip	animal sounds, better as sound effects
+Pigeon	skip	animal sounds, better as sound effects
+Antlion	skip	monster roar, better as sound effect
+Mary	skip	station location sign, not speech
+SouthGate Worker	skip	station location sign, not speech
+Sealion	voice	Sea monster, deep bubbling menacing voice, cocky and taunting
+Meltigemini	voice	Twin-headed monster, two-toned layered creepy voice, mocking and sinister
+Tantarian	voice	Living book monster, papery whispering voice, sly and playful
+Maliris	voice	Chaos guardian of fire, fierce female voice, regal and wrathful, echoing
+(scene script) / Kraken	voice	Chaos guardian of water, deep bubbling booming voice, cold and imperious, echoing
+(scene script) / Lich	voice	Chaos guardian of earth, raspy hollow skeletal voice, cruel and grand, echoing
+(scene script) / Tiamat	voice	Chaos guardian of wind, sharp hissing dragon voice, proud and fierce, echoing
+Black Waltz No. 1	voice	Artificial black mage assassin, cold deep hollow voice, calm and deadly
+Black Waltz 3	alias	Black Waltz No. 3
+Wind Guard	voice	Wind guardian monster, shrill hissing mocking voice, arrogant
+Masked Man	alias	Baku
+Scarlet Hair	alias	Amarant
+Mystery Man	alias	Kuja
+Mysterious Voice	alias	Hades
+Captain of the Knights of Pluto	alias	Steiner
+Head Chef	alias	Quina
+Stranger	alias	Fratley
+Boisterous Woman	alias	Lani
+Mysterious Girl	alias	Mikoto
+Oracle Kildea	alias	Forest Oracle Kildea
+King Leo	alias	Baku
+Scholarly Man	alias	Tot
+Kohel	alias	Kohel, Pluto Knight III
+Gray	alias	Burmecian Soldier Gray
+Grandma Pickles	alias	Grandma Pickle
+Moguo	alias	Moogle
+Mosh	alias	Moogle
+Moss	alias	Moogle
+Chesnut	alias	Moogle (female)
+Mogliana	alias	Moogle (female)
+Moggy	voice	Moogle child, tiny squeaky high-pitched voice, eager little brother, cute
+Mogriffin	alias	Moggy
+Mogreg	alias	Moggy
+Wyerd	alias	Stiltzkin
+Benera	voice	Woman, about 30, dim-witted sister of the Nero brothers, thick dopey voice, flirty and comedic
+Denera	alias	Benera
+Genera	alias	Benera
+Penera	alias	Benera
+Zenera	alias	Benera
+Denero	alias	Genero
+Penero	alias	Benero
+Black Mage No. 239	alias	Black Mage No. 234
+Black Mage No. 55	alias	Black Mage No. 192
+Black Mage No. 69	alias	Black Mage No. 12
+Black Mage No. 78	alias	Black Mage No. 123
+Black Mage No. 44	alias	Black Mage No. 189
+Black Mage No. 87	alias	Black Mage No. 56
+Black Mage	alias	Black Mage No. 234
+Black MageA	alias	Black Mage No. 33
+Black MageB	alias	Black Mage No. 111
+Black MageD	alias	Black Mage No. 32
+Darcy Skywatcher	alias	Jenny Greeter
+Helen Birdkeeper	alias	Wendy Grocer
+Betsy Lightcatcher	alias	Jenny Greeter
+Thomas Goldpiler	alias	Robert Dogherder
+Jinkus Emptybottle	alias	Derek Stonehammer
+Walter Teamaker	alias	Harold Pathknower
+Geoffrey Treefeller	alias	Granin Miller
+Dwarf	alias	Richard Watchman
+Villager	alias	Shamis Gatekeeper
+John Fruitbringer	alias	Matthew Watchman
+Sky Oracle Mylan	alias	Tree Oracle Wylan
+Sun Oracle Flourin	alias	Night Oracle Donnegan
+Wind Maiden Eileen	alias	Moon Maiden Claire
+Star Maiden Nina	alias	Flower Maiden Sharon
+Burmecian Soldier Din	alias	Burmecian Soldier
+Burmecian Soldier Gary	alias	Burmecian Soldier Doyle
+Burmecian Soldier Gidd	alias	Kal
+Burmecian Refugee Lorena	alias	Burmecian Refugee Learie
+Burmecian Woman	alias	Wei
+Booklover	alias	Alice
+Breeder	alias	Locke
+Cable Car Enthusiast	alias	Attendant
+Carpenter Hans	alias	Worker
+Carpenter’s Apprentice 2	alias	Craftsman
+Carpenter’s Apprentice	alias	Craftsman
+Criminal	alias	Thug
+Customer	alias	Nobleman
+Earnest Young Man	alias	Young Man
+Female Customer	alias	Young Lady
+Gatz	alias	Youth
+Heather	alias	Member No. 3
+Hippo	alias	Hippaul
+Ludruff	alias	Dragoos
+Lisa	alias	Ilia
+Member No. 12	alias	Member No. 3
+Member No. 36	alias	Fan Club Chairman
+Member No. 44	alias	Michelle
+Member No. 28	alias	Fan Club Chairman
+Member No. 29	alias	Michelle
+Member No. 56	alias	Member No. 3
+Poncho	alias	Card Boy
+Priest Theodore	alias	Scholar
+Red Mage Female	alias	Red Mage
+Silly Old Man	alias	Fish Man
+Sleepy Soldier	alias	Elite Guard
+Stubborn Geezer	alias	Grandpa
+Synthesist’s Wife	alias	Old Woman
+Tim	alias	Ryan
+Trumpeter	alias	Tour Guide
+Woman’s Voice	alias	Alice
+Yaup	alias	Olivier
+Bookworm	alias	Librarian
+Captain	alias	Lindblum Officer
+Construction Worker	alias	Worker
+Dolf	alias	Crew Member
+Florist	alias	Flower Girl
+Immigrant From Lindblum	alias	Craftsman
+Lazy Carpenter	alias	Carpenter
+Mayor’s Daughter	alias	Bratty Marin
+Newbie Soldier	alias	Pluto Knight
+Noble Lord	alias	Nobleman
+Phillipo	alias	Hippaul
+Pricilla	alias	Young Lady
+Rupta	alias	Bunce
+Son	alias	Card Boy
+Synthesis Expert	alias	Synthesist
+Tiny Chef	alias	Chef
+Baraki	alias	Worker
+Chet	alias	Man
+Chris	alias	Boy
+Dali Villager	alias	Trude
+Devon	alias	Engineer
+Engineer Gabin	alias	Industrial District Engineer
+Experienced Engineer	alias	Chief Engineer
+Gatekeeper	alias	Lindblum Officer
+GirlB	alias	Alexandrian GirlB
+Idle Soldier	alias	Lindblum Soldier
+ManA	alias	Merchant
+Maron	alias	Elena
+Mayor’s Wife	alias	Crista
+Naked Soldier	alias	Pluto Knight
+New Engineer	alias	Aviator
+Nimitz	alias	Craftsman
+NoblemanA	alias	Nobleman
+Old Pops	alias	Umaeda
+Pluto KnightA	alias	Weimar, Pluto Knight VII
+Rio	alias	Michelle
+Roch	alias	Craftsman
+Rosco	alias	Uzu
+Senior Officer	alias	Alexandrian Officer
+Seth	alias	Marco
+Shig	alias	Pigeon Lover
+Student Engineer	alias	Aviator
+Treno Child	alias	Alexandrian BoyA
+Widget	alias	Chief Engineer
+Alexandria Soldier	alias	Soldier
+Alicia	alias	Elena
+Bandit	alias	Thug
+Barry	alias	Carpenter
+Child	alias	Alexandrian BoyA
+Cujo	alias	Carpenter
+Hanna	alias	Hippolady
+Herald	alias	Tour Guide
+Hunk	alias	Lindblum Officer
+Jacob	alias	Craftsman
+Judge	alias	Scholar
+Knight of Pluto	alias	Pluto Knight
+Mayor’s Son	alias	Slai’s Father
+Molly	alias	Joanna
+Naked KnightA	alias	Blutzen, Pluto Knight II
+Passerby	alias	Marco
+Qu Clan Member	alias	Qu
+Scientist	alias	Librarian
+Staff	alias	Attendant
+Theodore	alias	Scholar
+Veteran Engineer	alias	Engineer Zebolt
+Village Sculptor	alias	Carpenter
+Alexandrian BoyA	voice	Boy, about 9, excited high child voice, British accent, cheerful
+GenomeB	voice	Genome, artificial being, flat emotionless monotone, slightly deeper androgynous voice, clinical and explanatory
+Cannoneer	alias	Alexandrian Officer
+Sahagin	alias	Fish Man
+Tiamat	voice	Chaos guardian of wind, ancient dragon, rasping hissing male voice, proud and imperious, echoing
+Kraken	voice	Chaos guardian of water, deep gurgling male voice, slow and menacing, cavernous echo
+Lich	voice	Chaos guardian of earth, hollow skeletal male voice, dry whispery rasp, cold and mocking, echoing

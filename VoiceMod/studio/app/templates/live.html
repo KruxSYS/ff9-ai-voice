@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Live · FF9 Voice Studio{% endblock %}
+{% block content %}
+<h1>Live</h1>
+<section class="live-top">
+  <div class="panel" id="tts-panel">
+    <h3>TTS server</h3>
+    <div id="tts-detail" class="muted">checking…</div>
+  </div>
+  <div class="panel grow">
+    <h3>Background jobs</h3>
+    <div id="jobs"><span class="muted">Loading…</span></div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="log-head">
+    <h3>Activity log</h3>
+    <select id="log-level">
+      <option value="">All messages</option>
+      <option value="warn">Warnings and errors</option>
+      <option value="error">Errors only</option>
+    </select>
+    <select id="log-source">
+      <option value="">All sources</option>
+      {% for s in sources %}<option>{{ s }}</option>{% endfor %}
+    </select>
+    <button class="btn" id="log-pause">Pause</button>
+    <span class="muted small" id="log-state">live · updates every 2 s</span>
+  </div>
+  <div id="log" class="log"></div>
+</section>
+<script src="/static/live.js?v={{ v }}"></script>
+{% endblock %}

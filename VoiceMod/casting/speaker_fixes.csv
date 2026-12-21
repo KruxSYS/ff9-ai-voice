@@ -1,0 +1,56 @@
+kind,zone,msg,speaker,voice,note
+battle,21,*,Black Waltz No. 1,,Ice Cavern: Black Waltz No. 1 taunts while fighting next to Sealion
+battle,74,20,Thorn,,Zorn and Thorn battle: Thorn's half of the power call
+battle,155,10,Freya,,Pandemonium rescue (guess: who arrives first)
+battle,155,11,Amarant,,Pandemonium rescue (guess)
+battle,160,11,Eiko,,Pandemonium rescue (guess)
+battle,163,11,Zidane,,Pandemonium rescue: Zidane sees Dagger arrive
+battle,163,12,Dagger,,Pandemonium rescue (guess: Dagger scolds Zidane)
+battle,160,9,Zidane,,Pandemonium rescue: friends arrive
+battle,160,10,Zidane,,Pandemonium rescue: friends arrive
+battle,301,17,Zidane,,Prison Cage fight (guess)
+battle,301,18,Zidane,,Prison Cage fight (guess)
+battle,301,76,,no,system message (failed rescue)
+battle,301,77,Vivi,,captive in the cage
+battle,464,*,Steiner,,mirror copy battle
+battle,465,*,Eiko,,mirror copy battle
+battle,467,*,Freya,,mirror copy battle
+battle,468,*,Dagger,,mirror copy battle
+battle,475,*,Vivi,,mirror copy battle
+battle,499,*,Amarant,,mirror copy battle
+battle,502,*,Zidane,,mirror copy battle
+battle,519,*,Quina,,mirror copy battle
+battle,835,4,Zorn,,Eiko vs Zorn and Thorn: laugh
+battle,835,5,Thorn,,Eiko vs Zorn and Thorn: laugh
+battle,835,*,Mog,,Eiko vs Zorn and Thorn: Mog becomes Madeen
+battle,930,11,,no,system message (book page)
+battle,238,*,,no,garbled text in the US battle file
+battle,57,*,,no,battle system messages (Ozma)
+battle,308,*,,no,battle system messages (Vepal)
+battle,849,*,,no,battle system messages (Drakan)
+battle,75,*,,no,battle system messages (Ralvuimago)
+battle,116,*,,no,battle system messages (Soulcage)
+battle,525,*,,no,battle system messages (Valia Pira)
+narration,71,388,,no,system message (caught a frog)
+narration,31,87,,no,system message (caught an oglop)
+choice,71,386,,no,system prompt (keep the frog)
+narration,276,284,,no,animal sound (sound effect)
+narration,595,158,,no,animal sound (sound effect)
+narration,47,279,,no,animal sound (sound effect)
+narration,47,399,,no,animal sound (sound effect)
+narration,44,227,,no,monster roar (sound effect)
+narration,74,270,,no,station sign
+narration,74,460,,no,station sign
+battle,302,23,Vivi,,first Trance (Prison Cage fight)
+battle,302,24,Zidane,,first Trance
+battle,302,25,Steiner,,first Trance
+battle,302,26,Steiner,,first Trance
+battle,302,27,Steiner,,first Trance
+battle,302,28,Zidane,,first Trance
+battle,302,30,Zidane,,Zidane stops Steiner attacking
+battle,302,31,Zidane,,heal Garnet first
+battle,302,32,Zidane,,heal Garnet first
+battle,302,33,Steiner,,heal the princess
+battle,302,34,Steiner,,heal the princess
+battle,302,35,Steiner,,heal the princess
+battle,220,6,,no,garbled text in the US battle file

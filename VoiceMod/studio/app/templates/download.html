@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Download · FF9 Voice Studio{% endblock %}
+{% block content %}
+<h1>Download the mod</h1>
+<p class="muted">A Memoria voice mod built from every line generated so far (rejected lines are left out).
+Unzip it into the game folder and follow README.txt inside.</p>
+
+<section class="panel" id="release">
+  {% set b = info.build %}
+  {% if info.available %}
+    <p><a class="btn primary big" id="dl" href="/download/FF9AIVoice.zip">Download FF9AIVoice.zip</a>
+       <span class="muted">{{ "%.0f"|format(b.zip_bytes / 1e6) }} MB</span></p>
+    <p>{{ b.files }} voice files · {{ b.characters }} characters ·
+       built <span class="ts" data-ts="{{ b.built }}"></span></p>
+  {% else %}
+    <p class="muted">No build yet.</p>
+  {% endif %}
+  <p>Progress: {{ info.recordings_ready }} of {{ info.recordings_total }} recordings generated
+     ({{ "%.1f"|format(100 * info.recordings_ready / (info.recordings_total or 1)) }}%).</p>
+  <p id="state">
+    {% if info.building %}<span class="pill">building… {{ info.progress }}</span>
+    {% elif info.stale %}<span class="pill warn">New takes since this build</span>
+    {% elif info.available %}<span class="pill ok">Up to date</span>{% endif %}
+    {% if info.error %}<span class="pill err">Last build failed: {{ info.error }}</span>{% endif %}
+  </p>
+  <button class="btn" id="rebuild" {% if info.building %}disabled{% endif %}>Rebuild from current takes</button>
+</section>
+
+<section class="panel">
+  <h3>Install</h3>
+  <ol>
+    <li>Install <a href="https://github.com/Albeoris/Memoria/releases/latest">Memoria</a> on the Steam version of the game.</li>
+    <li>Unzip so that <code>FINAL FANTASY IX\FF9AIVoice\StreamingAssets</code> exists.</li>
+    <li>In <code>Memoria.ini</code>: <code>[Mod] FolderNames = "FF9AIVoice"</code> and <code>[VoiceActing] Enabled = 1</code>.</li>
+  </ol>
+</section>
+
+<script>
+document.querySelectorAll(".ts").forEach(e => e.textContent = new Date(e.dataset.ts * 1000).toLocaleString());
+const btn = document.getElementById("rebuild");
+btn.addEventListener("click", async () => {
+  btn.disabled = true;
+  await fetch("/api/release/build", {method: "POST"});
+  poll();
+});
+async function poll() {
+  const r = await (await fetch("/api/release")).json();
+  if (r.building) {
+    document.getElementById("state").innerHTML = `<span class="pill">building… ${r.progress || ""}</span>`;
+    setTimeout(poll, 2000);
+  } else {
+    location.reload();
+  }
+}
+{% if info.building %}poll();{% endif %}
+</script>
+{% endblock %}

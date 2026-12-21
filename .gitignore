@@ -1,0 +1,14 @@
+# Release output: attached to GitHub releases by the pipeline, never committed
+/dist/
+
+# Local data and secrets
+.env
+*.env
+!.env.example
+studio-data/
+
+# Tooling
+__pycache__/
+*.pyc
+.serena/
+.venv/

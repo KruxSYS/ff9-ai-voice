@@ -1,0 +1,15 @@
+FF9 AI Voice - credits
+======================
+
+FINAL FANTASY IX (c) SQUARE ENIX. This is an unofficial fan mod; it contains no game files
+and requires your own copy of the game. All characters and dialogue belong to Square Enix.
+
+Memoria engine (voice acting support, mod folders)
+  Albeoris and the Memoria contributors - https://github.com/Albeoris/Memoria (MIT licence)
+
+Voices
+  Designed and generated locally with Qwen3-TTS VoiceDesign (voice creation) and IndexTTS2
+  (line synthesis with emotion control). No real person's voice was cloned.
+
+Sound effects (belch, burp, cough, yawn)
+  BigSoundBank by Joseph Sardin - https://bigsoundbank.com - CC0 / public domain

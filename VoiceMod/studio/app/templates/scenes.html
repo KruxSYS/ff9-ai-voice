@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import progress %}
+{% block title %}Scenes · FF9 Voice Studio{% endblock %}
+{% block content %}
+<h1>Scenes</h1>
+<p class="muted">Lines grouped by the game's text zones (field) and battles, in message order. Use these to listen to a conversation as it plays in game.</p>
+<table class="table">
+  <thead><tr><th>Zone</th><th>Type</th><th class="num">Lines</th><th class="num">Characters</th><th>Progress</th></tr></thead>
+  <tbody>
+  {% for z in zones %}
+    <tr>
+      <td><a href="/s/{{ 'battle' if z.battle else 'field' }}/{{ z.zone }}">{{ z.zone }}</a></td>
+      <td>{{ 'battle' if z.battle else 'field' }}</td>
+      <td class="num">{{ z.lines }}</td>
+      <td class="num">{{ z.characters }}</td>
+      <td style="min-width:200px">{{ progress(z.lines, z.generated, z.approved, 0) }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

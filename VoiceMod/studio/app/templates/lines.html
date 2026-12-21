@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pager, line_row %}
+{% block title %}Lines · FF9 Voice Studio{% endblock %}
+{% block content %}
+<h1>{% if params.status == 'generated' %}Review queue{% else %}All lines{% endif %}</h1>
+<form class="filters" method="get">
+  <input type="search" name="q" placeholder="Search text or line id…" value="{{ params.q or '' }}">
+  <select name="status"><option value="">All statuses</option>
+    {% for s in statuses %}<option {% if params.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+  <select name="tier"><option value="">All tiers</option>
+    {% for t in tiers %}<option {% if params.tier == t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+  <select name="source"><option value="">All speaker sources</option>
+    {% for s in sources %}<option {% if params.source == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+  <button class="btn">Filter</button>
+  <button type="button" class="btn" id="play-all">▶ Play all on page</button>
+  <span class="muted">{{ '{:,}'.format(total) }} lines</span>
+</form>
+<div class="lines">
+{% for l in lines %}{{ line_row(l, show_character=True) }}{% else %}<p class="muted">Nothing here yet. Lines appear once takes are generated.</p>{% endfor %}
+</div>
+{{ pager(page, pages, params) }}
+{% endblock %}

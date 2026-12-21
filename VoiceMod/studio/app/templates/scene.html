@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_macros.html" import line_row %}
+{% block title %}{{ 'Battle' if battle else 'Zone' }} {{ zone }} · FF9 Voice Studio{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="/scenes">Scenes</a> › {{ 'Battle' if battle else 'Field zone' }} {{ zone }}</div>
+<div class="filters">
+  <button type="button" class="btn primary" id="play-all">▶ Play scene in order</button>
+  <span class="muted">{{ lines|length }} voiced entries, in game message order</span>
+</div>
+<div class="lines">
+{% for l in lines %}{{ line_row(l, show_character=True, scene=True) }}{% else %}<p class="muted">No voiced lines.</p>{% endfor %}
+</div>
+{% endblock %}

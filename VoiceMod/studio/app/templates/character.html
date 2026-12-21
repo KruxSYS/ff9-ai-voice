@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% from "_macros.html" import progress, pager, line_row %}
+{% block title %}{{ c.name }} · FF9 Voice Studio{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="/">Characters</a> › {{ c.name }}</div>
+<section class="profile" data-slug="{{ c.slug }}">
+  <div class="profile-main">
+    <h1>{{ c.name }} <span class="pill tier">{{ c.tier }}</span> <span class="pill cast-{{ c.cast_status }}">{{ c.cast_status }}</span>{% if c.voice_name and c.cast_by == 'auto' %} <span class="pill auto" title="Voice picked automatically, not by you">auto-cast</span>{% endif %}</h1>
+    {% if c.shown_as and c.shown_as != c.name %}<p class="muted">Shown in game as: {{ c.shown_as }}</p>{% endif %}
+    {% if c.notes %}<p class="note-box">📝 {{ c.notes }}</p>{% endif %}
+    <p class="muted">{{ stats.lines }} recordings · {{ '{:,}'.format(stats.words) }} words · {{ stats.occurrences }} voice files ·
+      {{ stats.approved or 0 }} approved · {{ stats.generated or 0 }} to review · {{ stats.rejected or 0 }} rejected</p>
+    {{ progress(stats.lines, stats.generated, stats.approved, stats.rejected) }}
+    <div class="voice-box">
+      <h3>Voice</h3>
+      {% if c.voice_name %}
+        <button class="btn play-btn" data-src="/audio/voice/{{ c.slug }}">▶ Reference voice</button>
+        <span class="muted small">saved on TTS server as <code>{{ c.voice_name }}</code></span>
+        {% if c.voice_name != c.slug %}<div class="small">Shares the voice of <b>{{ owner or c.voice_name }}</b>. Use “Generate 3 candidate voices” to give this character its own voice.</div>{% endif %}
+        {% if c.cast_by == 'auto' %}<div class="small muted">Picked automatically from the casting bible. Listen, and recast if it doesn't fit.</div>{% endif %}
+      {% else %}
+        <span class="muted">No voice chosen yet.</span>
+      {% endif %}
+    </div>
+  </div>
+  <form class="profile-edit" id="profile-form">
+    <label>Voice description (casting bible)
+      <textarea name="description" rows="4" placeholder="Age, gender, timbre, pitch, pace, accent, personality…">{{ c.description }}</textarea></label>
+    <label>Audition text (8–15 s, calm, in character)
+      <textarea name="sample_text" rows="2">{{ c.sample_text }}</textarea></label>
+    <label>Notes
+      <textarea name="notes" rows="2">{{ c.notes }}</textarea></label>
+    <div class="row">
+      <button type="submit" class="btn">Save</button>
+      <button type="button" class="btn primary" id="design-btn" {% if not tts_ok %}disabled title="TTS server not configured"{% endif %}>Generate 3 candidate voices</button>
+    </div>
+  </form>
+</section>
+
+{% if cands %}
+<section class="cands">
+  <h3>Candidate voices</h3>
+  <div class="cand-list">
+  {% for cd in cands %}
+    <div class="cand {% if cd.chosen %}chosen{% elif cd.rejected %}rejected{% endif %}" data-cid="{{ cd.id }}">
+      <button class="btn play-btn" data-src="/audio/candidate/{{ cd.id }}">▶</button>
+      <span class="small muted">seed {{ cd.seed }}</span>
+      {% if cd.chosen %}<span class="pill ok">chosen</span>
+      {% else %}
+        <button class="btn ok choose-btn">Use this voice</button>
+        {% if not cd.rejected %}<button class="btn bad cand-reject">✖</button>{% endif %}
+      {% endif %}
+      <div class="small muted ellipsis" title="{{ cd.description }}">{{ cd.description }}</div>
+    </div>
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<form class="filters" method="get">
+  <input type="search" name="q" placeholder="Search text…" value="{{ params.q or '' }}">
+  <select name="status"><option value="">All statuses</option>
+    {% for s in statuses %}<option {% if params.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+  <select name="kind"><option value="">All kinds</option>
+    {% for k in kinds %}<option {% if params.kind == k %}selected{% endif %}>{{ k }}</option>{% endfor %}</select>
+  <select name="source"><option value="">All speaker sources</option>
+    {% for s in sources %}<option {% if params.source == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+  <button class="btn">Filter</button>
+  <button type="button" class="btn" id="play-all">▶ Play all on page</button>
+  <span class="muted">{{ total }} lines</span>
+</form>
+
+<div class="lines">
+{% for l in lines %}{{ line_row(l) }}{% else %}<p class="muted">No lines match.</p>{% endfor %}
+</div>
+{{ pager(page, pages, params) }}
+{% endblock %}
