@@ -8,19 +8,16 @@ Priority: 1
 VoicePath:barks/zidane/start1,start2,start3,start4
 
 >Act Zidane
-WhenCommandPerform
 Priority: 1
 [Condition](CommandId == 1) && GetRandom(0, 100) < 18[/Condition]
 VoicePath:barks/zidane/attack1,attack2,attack3,attack4
 
 >Act Zidane
-WhenCommandPerform
 Priority: 1
 [Condition](CommandId == 2) && GetRandom(0, 100) < 35[/Condition]
 VoicePath:barks/zidane/steal1,steal2,steal3,steal4
 
 >Act Zidane
-WhenCommandPerform
 Priority: 1
 [Condition](CommandId == 25 || CommandId == 26) && GetRandom(0, 100) < 25[/Condition]
 VoicePath:barks/zidane/skill1,skill2,skill3
@@ -99,13 +96,11 @@ Priority: 1
 VoicePath:barks/vivi/start1,start2,start3,start4
 
 >Act Vivi
-WhenCommandPerform
 Priority: 1
 [Condition](CommandId == 1) && GetRandom(0, 100) < 18[/Condition]
 VoicePath:barks/vivi/attack1,attack2,attack3
 
 >Act Vivi
-WhenCommandPerform
 Priority: 1
 [Condition](CommandId == 22 || CommandId == 23) && GetRandom(0, 100) < 25[/Condition]
 VoicePath:barks/vivi/skill1,skill2,skill3,skill4
@@ -178,13 +173,11 @@ Priority: 1
 VoicePath:barks/garnet/start1,start2,start3,start4
 
 >Act Garnet
-WhenCommandPerform
 Priority: 1
 [Condition]!IsGarnetDepressed && ((CommandId == 1) && GetRandom(0, 100) < 18)[/Condition]
 VoicePath:barks/garnet/attack1,attack2,attack3
 
 >Act Garnet
-WhenCommandPerform
 Priority: 1
 [Condition]!IsGarnetDepressed && ((CommandId == 16 || CommandId == 17 || CommandId == 18) && GetRandom(0, 100) < 25)[/Condition]
 VoicePath:barks/garnet/skill1,skill2,skill3,skill4
@@ -259,13 +252,11 @@ Priority: 1
 VoicePath:barks/steiner/start1,start2,start3,start4
 
 >Act Steiner
-WhenCommandPerform
 Priority: 1
 [Condition](CommandId == 1) && GetRandom(0, 100) < 18[/Condition]
 VoicePath:barks/steiner/attack1,attack2,attack3,attack4
 
 >Act Steiner
-WhenCommandPerform
 Priority: 1
 [Condition](CommandId == 30 || CommandId == 31) && GetRandom(0, 100) < 25[/Condition]
 VoicePath:barks/steiner/skill1,skill2,skill3
@@ -344,13 +335,11 @@ Priority: 1
 VoicePath:barks/freya/start1,start2,start3,start4
 
 >Act Freya
-WhenCommandPerform
 Priority: 1
 [Condition](CommandId == 1) && GetRandom(0, 100) < 18[/Condition]
 VoicePath:barks/freya/attack1,attack2,attack3,attack4
 
 >Act Freya
-WhenCommandPerform
 Priority: 1
 [Condition](CommandId == 3 || CommandId == 12 || CommandId == 27) && GetRandom(0, 100) < 25[/Condition]
 VoicePath:barks/freya/skill1,skill2,skill3
@@ -429,19 +418,16 @@ Priority: 1
 VoicePath:barks/quina/start1,start2,start3,start4
 
 >Act Quina
-WhenCommandPerform
 Priority: 1
 [Condition](CommandId == 1) && GetRandom(0, 100) < 18[/Condition]
 VoicePath:barks/quina/attack1,attack2,attack3
 
 >Act Quina
-WhenCommandPerform
 Priority: 1
 [Condition](CommandId == 8 || CommandId == 9) && GetRandom(0, 100) < 40[/Condition]
 VoicePath:barks/quina/eat1,eat2,eat3
 
 >Act Quina
-WhenCommandPerform
 Priority: 1
 [Condition](CommandId == 24) && GetRandom(0, 100) < 25[/Condition]
 VoicePath:barks/quina/skill1,skill2,skill3
@@ -514,13 +500,11 @@ Priority: 1
 VoicePath:barks/eiko/start1,start2,start3,start4
 
 >Act Eiko
-WhenCommandPerform
 Priority: 1
 [Condition](CommandId == 1) && GetRandom(0, 100) < 18[/Condition]
 VoicePath:barks/eiko/attack1,attack2,attack3
 
 >Act Eiko
-WhenCommandPerform
 Priority: 1
 [Condition](CommandId == 19 || CommandId == 20 || CommandId == 21) && GetRandom(0, 100) < 25[/Condition]
 VoicePath:barks/eiko/skill1,skill2,skill3,skill4
@@ -593,13 +577,11 @@ Priority: 1
 VoicePath:barks/amarant/start1,start2,start3,start4
 
 >Act Amarant
-WhenCommandPerform
 Priority: 1
 [Condition](CommandId == 1) && GetRandom(0, 100) < 18[/Condition]
 VoicePath:barks/amarant/attack1,attack2,attack3
 
 >Act Amarant
-WhenCommandPerform
 Priority: 1
 [Condition](CommandId == 15 || CommandId == 28 || CommandId == 29) && GetRandom(0, 100) < 25[/Condition]
 VoicePath:barks/amarant/skill1,skill2,skill3
@@ -678,7 +660,6 @@ Priority: 1
 VoicePath:barks/blank/start1,start2
 
 >Act Blank
-WhenCommandPerform
 Priority: 1
 [Condition](CommandId == 1) && GetRandom(0, 100) < 18[/Condition]
 VoicePath:barks/blank/attack1,attack2
@@ -714,7 +695,6 @@ Priority: 1
 VoicePath:barks/marcus/start1,start2
 
 >Act Marcus
-WhenCommandPerform
 Priority: 1
 [Condition](CommandId == 1) && GetRandom(0, 100) < 18[/Condition]
 VoicePath:barks/marcus/attack1,attack2
@@ -750,7 +730,6 @@ Priority: 1
 VoicePath:barks/cinna/start1,start2
 
 >Act Cinna
-WhenCommandPerform
 Priority: 1
 [Condition](CommandId == 1) && GetRandom(0, 100) < 18[/Condition]
 VoicePath:barks/cinna/attack1,attack2
@@ -786,13 +765,11 @@ Priority: 1
 VoicePath:barks/beatrix/start1,start2
 
 >Act Beatrix
-WhenCommandPerform
 Priority: 1
 [Condition](CommandId == 1) && GetRandom(0, 100) < 18[/Condition]
 VoicePath:barks/beatrix/attack1,attack2
 
 >Act Beatrix
-WhenCommandPerform
 Priority: 1
 [Condition](CommandId == 32 || CommandId == 33 || CommandId == 34) && GetRandom(0, 100) < 25[/Condition]
 VoicePath:barks/beatrix/skill1,skill2

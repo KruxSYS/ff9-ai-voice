@@ -73,7 +73,9 @@ def main():
         if character == "Garnet":                 # she has lost her voice during part of the story
             cond = f"!IsGarnetDepressed && ({cond})" if cond else "!IsGarnetDepressed"
         for one in when.split():
-            out += [f"{effect} {character}", f"When{one}"]
+            out.append(f"{effect} {character}")
+            if one != "CommandPerform":          # the default; Memoria's parser wrongly rejects it when written out
+                out.append(f"When{one}")
             if status:
                 out.append(f"Status: {status}")
             out.append(f"Priority: {priority}")

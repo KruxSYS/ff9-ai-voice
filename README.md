@@ -2,7 +2,7 @@
 
 **A full AI voice-over for FINAL FANTASY IX (PC / Steam), played through [Memoria](https://github.com/Albeoris/Memoria).**
 
-Every character and every story line is voiced: 472 characters and 14,935 recordings (18,036 voice files,
+Every character and every story line is voiced: 472 characters and 14,934 recordings (18,036 voice files,
 because some lines are spoken in several places). Each character has one designed voice that stays the same
 for the whole game, and each line is delivered with its own emotion (happy, angry, sad, afraid, surprised...).
 The voices are synthetic and designed from written descriptions. No real person's voice was cloned.
