@@ -229,6 +229,17 @@ def unabbreviate(t):
     return re.sub(r"(?<=\w)(\.{3,})(?=\w)", r"\1 ", t)       # "Man...it" -> "Man... it"
 
 
+def croaks(t):
+    """Cid as an oglop / frog: real croaks ({gwok}, {ribbit} from VoiceMod/sfx) instead of the spoken word."""
+    t = re.sub(r"\bgwok-gwok\b", "{gwokgwok}", t, flags=re.I)
+    t = re.sub(r"\bgwok\b", "{gwok}", t, flags=re.I)
+    t = re.sub(r"\bribb(?:it\b|—)", "{ribbit}", t, flags=re.I)
+    tok = r"(\{(?:gwok|gwokgwok|ribbit)\})"
+    t = re.sub(rf"([\w’']) {tok}([.,!?]+)", r"\1\3 \2", t)      # "It was mine ribbit." -> "It was mine. {ribbit}"
+    t = re.sub(rf"([\w’']) {tok}(?= )", r"\1, \2", t)           # mid-sentence: the voice breaks off for the croak
+    return re.sub(rf"{tok}[.,!?]+", r"\1", t)
+
+
 def tts_text(r):
     """Final text sent to the TTS engine: no quote marks, symbols or stage brackets."""
     t = r["spoken"]
@@ -248,6 +259,8 @@ def tts_text(r):
     t = re.sub(r"\s+([,.!?])", r"\1", t)            # "reaches , Cleyra" after a dropped name
     t = re.sub(r"(\w)\s+([’'](?:ll|s|re|ve|d|m|t)\b)", r"\1\2", t)   # "I ’ll" -> "I’ll"
     t = unabbreviate(t)
+    if r["character"] == "Cid":
+        t = croaks(t)
     return re.sub(r"\s+", " ", t).strip()
 
 

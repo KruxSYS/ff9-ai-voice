@@ -158,6 +158,7 @@ def speak_line(voice, text, emotion, alpha, seed, pitch=1.0):
     if len(parts) == 1:
         return speak(voice, text, emotion, alpha, seed), text
     pieces, words, sr = [], [], 24000
+    pitch *= random.Random(seed).uniform(0.94, 1.06)      # no two croaks exactly alike
     for i, p in enumerate(parts):
         if i % 2 == 0:
             p = p.strip()
