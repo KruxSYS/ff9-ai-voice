@@ -9,7 +9,7 @@ bible.tsv rows: name, mode, value
   skip   value = reason (stored in the character notes, left uncast)
 Characters that already have a voice in the studio are never touched (resumable).
 """
-import csv, json, re, signal, subprocess, sys, time, urllib.request
+import csv, json, re, signal, subprocess, sys, time, urllib.error, urllib.request
 import numpy as np
 
 URL = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else ""   # also imported as a helper library
@@ -47,8 +47,15 @@ def api(path, body=None, timeout=900):
     req = urllib.request.Request(URL + path, method="POST" if body is not None else "GET",
                                  data=json.dumps(body).encode() if body is not None else None,
                                  headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        data = r.read()
+    for attempt in range(25):                 # the studio refuses connections for a moment while it is redeployed
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                data = r.read()
+            break
+        except urllib.error.URLError as e:
+            if attempt == 24 or not isinstance(e.reason, (ConnectionRefusedError, ConnectionResetError)):
+                raise
+            time.sleep(5)
     return json.loads(data) if data[:1] in (b"{", b"[") else data
 
 
