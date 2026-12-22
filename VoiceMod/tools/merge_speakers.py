@@ -106,6 +106,10 @@ def fix_battle(out, fixes_path=FIXES):
             break
 
 
+# Overall emotion strength fixed per character (chosen by ear); everyone else keeps the strength of the line's tag.
+CHARACTER_ALPHA = {"Zidane": 1.0}
+
+
 def apply_direction(out, d):
     """Spoken-text rewording and delivery tags written during script preparation (outside git)."""
     ddir = os.path.join(d, "direction")
@@ -311,6 +315,8 @@ def main(d):
             r["spoken"] = default_spoken(r)
     apply_direction(out, d)
     for r in out:
+        if r["character"] in CHARACTER_ALPHA and r.get("emotion"):
+            r["emo_alpha"] = CHARACTER_ALPHA[r["character"]]
         if r["voice"] in ("yes", "letter"):
             r["spoken"] = tts_text(r)
             if not re.search(r"\w", r["spoken"]):
