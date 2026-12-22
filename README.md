@@ -66,7 +66,8 @@ To uninstall, remove `FF9AIVoice` from `FolderNames` or delete the folder.
   system prompts such as "Save?".
 * **Reworded lines:** lines that show a renameable name, a number or an item at run time are reworded
   generically so the recording fits any playthrough.
-* **Sound effects:** written body sounds (belches, burps, coughs, yawns) use real CC0 recordings instead of a
+* **Sound effects:** written body sounds (belches, burps, coughs, yawns, and Regent Cid's
+  "gwok" and "ribbit" as an oglop and a frog) use real CC0 recordings instead of a
   voice reading the word.
 
 ## How it was made
@@ -115,7 +116,8 @@ python3 -I VoiceMod/tools/export_mod.py studio-data dist/FF9AIVoice
 * **[Hades Workshop](https://github.com/Tirlititi/hades-workshop)** by Tirlititi: the event-script opcode tables
   used to decode who speaks each line.
 * **Voices:** Qwen3-TTS (Alibaba Qwen team) and IndexTTS2 (bilibili), run locally.
-* **Sound effects:** [BigSoundBank](https://bigsoundbank.com) by Joseph Sardin, CC0. See
+* **Sound effects:** [BigSoundBank](https://bigsoundbank.com) by Joseph Sardin, and a
+  [Pacific tree frog](https://www.inaturalist.org/observations/71726313) recorded by bradenjudson, all CC0. See
   [`VoiceMod/sfx/CREDITS.md`](VoiceMod/sfx/CREDITS.md).
 
 ## Licence
