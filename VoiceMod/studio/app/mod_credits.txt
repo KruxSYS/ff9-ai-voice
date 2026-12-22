@@ -11,5 +11,6 @@ Voices
   Designed and generated locally with Qwen3-TTS VoiceDesign (voice creation) and IndexTTS2
   (line synthesis with emotion control). No real person's voice was cloned.
 
-Sound effects (belch, burp, cough, yawn)
+Sound effects (belch, burp, cough, yawn, croaks)
   BigSoundBank by Joseph Sardin - https://bigsoundbank.com - CC0 / public domain
+  Pacific tree frog by bradenjudson - https://www.inaturalist.org/observations/71726313 - CC0

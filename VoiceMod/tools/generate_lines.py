@@ -228,6 +228,8 @@ def generate(rec, voices, redo=False):
         gen_s = time.time() - t0
         if check:
             s, w, rate, heard, dur = score(said, wav)
+            if has_sfx and rate < 1.3:
+                s -= 0.3                                  # the effect's length is not slow speech
         else:
             s, w, rate, heard, dur = 0.0, None, None, "", None
         take = upload_take(lid, wav, dict(seed=seed, emotion=line["emotion"], emo_alpha=line["emo_alpha"],
