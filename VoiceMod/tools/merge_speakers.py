@@ -190,6 +190,37 @@ def sfx_text(t):
     return re.sub(r"\s+", " ", t).strip()
 
 
+# The TTS server expands abbreviations before speaking: "No." -> "number", "Th-" -> "Thursday", "Mar." -> "March",
+# "c-" -> "see", and dots glued to the next word -> "dot dot dot". Spellings below were tested on the real voices.
+_STUTTER = re.compile(r"(?<![\w’'-])((?:(?:[bcdghjklmpqstw]|th)-)+)(?!kw)(?=([a-z]+))", re.I)
+
+
+def _stutter(m):
+    letters, word = m.group(1).split("-")[:-1], m.group(2)
+    if not word.lower().startswith(letters[0].lower()):
+        return m.group(0)
+    if letters[0].lower() == "th":
+        part = "tha"                                        # "Tha-Thanks"
+    else:
+        onset = re.match(r"[^aeiouy]*[aeiouy]", word, re.I)  # "Ca-can", "Do-Don’t", "Be-Behind"
+        part = onset.group(0).lower() if onset else word
+        part = "prin" if part == "pri" else part            # "Pri-" is read "pry"
+    return "".join((part.capitalize() if l[0].isupper() else part) + "-" for l in letters)
+
+
+def unabbreviate(t):
+    t = re.sub(r"\bNo\. ?(?=\d)", "Number ", t)              # Black Waltz No. 2
+    t = re.sub(r"\bNo\.+([!?])", r"No\1", t)
+    t = re.sub(r"\bNo\.+\s*(?=\w)", "No, ", t)              # "No... It’s nothing." -> "No, It’s nothing."
+    t = re.sub(r"\bNo\.+", "No", t)                         # a lone "No." (no stop, or it is "number" again)
+    t = t.replace("Mar...cus,", "Marcus...")
+    t = re.sub(r"\bTch\b", "Tsk", t)                        # read as the letters T-C-H
+    t = re.sub(r"\bHff\b", "Hah", t, flags=re.I)
+    t = re.sub(r"^1! 2! 3!", "One! Two! Three!", t)
+    t = _STUTTER.sub(_stutter, t)
+    return re.sub(r"(?<=\w)(\.{3,})(?=\w)", r"\1 ", t)       # "Man...it" -> "Man... it"
+
+
 def tts_text(r):
     """Final text sent to the TTS engine: no quote marks, symbols or stage brackets."""
     t = r["spoken"]
@@ -208,6 +239,7 @@ def tts_text(r):
         t = t.strip("() ")
     t = re.sub(r"\s+([,.!?])", r"\1", t)            # "reaches , Cleyra" after a dropped name
     t = re.sub(r"(\w)\s+([’'](?:ll|s|re|ve|d|m|t)\b)", r"\1\2", t)   # "I ’ll" -> "I’ll"
+    t = unabbreviate(t)
     return re.sub(r"\s+", " ", t).strip()
 
 

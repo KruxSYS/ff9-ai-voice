@@ -77,7 +77,8 @@ def speak(voice, text, emotion, alpha, seed):
         return r.read()
 
 
-DIALECT = [(r"(?<!\w)'cause\b", "because"), (r"(?<!\w)'em\b", "them"), (r"\b(\w+)in'(?=[\s.,!?]|$)", r"\1ing"),
+DIALECT = [(r"\b(?:tha-)+(?=th)", ""), (r"\b(?:([a-z]{1,4})-)+(?=\1)", ""),   # stutters: "ca-can", "tha-thanks"
+           (r"(?<!\w)'cause\b", "because"), (r"(?<!\w)'em\b", "them"), (r"\b(\w+)in'(?=[\s.,!?]|$)", r"\1ing"),
            (r"\bya\b", "you"), (r"\byer\b", "your"), (r"\bgonna\b", "going to"), (r"\bwanna\b", "want to"),
            (r"\bgotta\b", "got to"), (r"\bkinda\b", "kind of"), (r"\bdunno\b", "don't know"),
            (r"\bain't\b", "isn't"), (r"\bok\b", "okay"),
@@ -185,6 +186,9 @@ def checkable(text):
     return sum(w.startswith(("kw", "kup")) for w in ws) < len(ws) / 2   # chocobo / moogle noises
 
 
+MISREAD = re.compile(r"\b(number|thursday|dot dot|dot, dot)\b", re.I)   # abbreviations the TTS server expands
+
+
 def score(text, wav):
     with _whisper_lock:
         heard, dur = ac.transcribe(wav)
@@ -192,7 +196,8 @@ def score(text, wav):
     rate = n / max(dur, 0.1)
     w = min(ac.wer(text, heard), ac.wer(norm(text), norm(heard)))
     pace = 0 if 1.3 <= rate <= 4.8 else 0.3
-    return w + pace, w, rate, heard, dur
+    misread = 1 if MISREAD.search(heard) and not MISREAD.search(text) else 0
+    return w + pace + misread, w, rate, heard, dur
 
 
 def generate(rec, voices, redo=False):
