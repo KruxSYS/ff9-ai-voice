@@ -25,6 +25,7 @@
 {% block content %}{% endblock %}
 </main>
 <div id="toast"></div>
+<script id="studio-config" type="application/json">{{ studio_config|tojson }}</script>
 <script src="/static/app.js?v={{ v }}"></script>
 </body>
 </html>

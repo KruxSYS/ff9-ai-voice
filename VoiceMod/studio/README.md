@@ -9,7 +9,11 @@ Web UI to see every character, cast their voices and review generated lines.
 * **Scenes**: lines in game message order per field zone or battle, with "Play scene in order".
 * **Review queue**: all generated lines that still need a decision.
 
-Keyboard on line lists: `j`/`k` move, `space` play, `a` approve, `r` reject, `g` new take.
+* **Editing a line**: ✎ opens an editor for what the voice says, its emotions and its earlier takes, with
+  buttons to insert recorded sound effects (`{ribbit}`, `{belch}`...). Edits are marked, survive script
+  re-imports, and can be reset to the script's version. Filter by "Edited by hand" or "Needs a new take".
+
+Keyboard on line lists: `e` edit, `j`/`k` move, `space` play, `a` approve, `r` reject, `g` new take.
 
 ## Running
 

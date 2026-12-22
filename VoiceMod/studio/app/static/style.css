@@ -129,3 +129,18 @@ a.stat:hover { border-color: var(--accent); text-decoration: none; }
 .log .empty { padding: 10px; }
 .pill.err { color: var(--bad, #e06c6c); border-color: var(--bad, #e06c6c); }
 .btn.big { font-size: 1.1rem; padding: .6rem 1.2rem; display: inline-block; text-decoration: none; }
+
+/* line editor */
+.pill.edited { color: var(--accent); border-color: var(--accent); }
+.editor { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding: 10px 2px 4px; }
+.editor textarea { width: 100%; box-sizing: border-box; resize: vertical; font-size: 15px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.btn.chip { padding: 2px 9px; font-size: 12px; border-radius: 12px; }
+.sliders { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 18px; }
+.slider { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.slider.on { color: var(--text); }
+.slider span { width: 104px; } .slider input { flex: 1; min-width: 0; max-width: 260px; accent-color: var(--accent); padding: 0; }
+.slider output { width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
+.edit-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.takes { display: flex; flex-direction: column; gap: 4px; }
+.take { display: flex; align-items: center; gap: 8px; }

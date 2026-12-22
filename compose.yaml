@@ -3,7 +3,9 @@
 # (takes, candidates, database). TTS_URL / TTS_KEY come from a secrets file that is not in the repo.
 services:
   studio:
-    build: ./VoiceMod/studio
+    build:
+      context: ./VoiceMod
+      dockerfile: studio/Dockerfile
     restart: unless-stopped
     ports:
       - "8080"

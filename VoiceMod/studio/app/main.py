@@ -17,7 +17,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.concurrency import run_in_threadpool
 
-from . import db, importer, release, tts
+from . import db, importer, release, speech, tts
 
 HERE = os.path.dirname(__file__)
 TAKES_DIR = os.path.join(db.DATA_DIR, "takes")
@@ -51,6 +51,7 @@ def _qs(params, **changes):
 
 
 templates.env.globals["qs"] = _qs
+templates.env.globals["studio_config"] = {"effects": speech.effects(), "emotions": EMOTIONS}
 
 
 def _asset_version():
@@ -180,6 +181,12 @@ def line_filters(params, base_where="l.active=1", base_args=()):
         where.append("l.kind=?"); args.append(params["kind"])
     if params.get("source"):
         where.append("l.source=?"); args.append(params["source"])
+    if params.get("edited") == "1":
+        where.append("l.edited=1")
+    elif params.get("edited") == "stale":
+        where.append("""EXISTS (SELECT 1 FROM takes k WHERE k.id=l.current_take AND k.spoken IS NOT NULL AND
+                        (k.spoken, COALESCE(k.emotion, ''), COALESCE(k.emo_alpha, -1)) !=
+                        (l.spoken_text, COALESCE(l.emotion, ''), COALESCE(l.emo_alpha, -1)))""")
     if params.get("q"):
         where.append("(l.text LIKE ? OR l.spoken_text LIKE ? OR l.id=?)")
         args += [f"%{params['q']}%", f"%{params['q']}%", params["q"]]
@@ -205,6 +212,9 @@ def attach_takes(lines):
         l["take"] = takes.get(l.get("current_take"))
         l["take_count"] = counts.get(l["id"], 0)
         l["paths"] = paths.get(l["id"], []) if lids else []
+        k = l["take"]
+        l["needs_take"] = bool(k and k["spoken"] is not None and
+                               (k["spoken"], k["emotion"], k["emo_alpha"]) != (l["spoken_text"], l["emotion"], l["emo_alpha"]))
         l["emotion_dict"] = json.loads(l["emotion"]) if l.get("emotion") else {}
     return lines
 
@@ -392,12 +402,14 @@ def api_line(lid: str):
 @app.post("/api/lines/{lid}/status")
 async def api_line_status(lid: str, request: Request):
     body = await request.json()
-    line_or_404(lid)
+    line = line_or_404(lid)
     status = body.get("status")
     if status not in STATUSES:
         raise HTTPException(400, f"status must be one of {STATUSES}")
     execute("UPDATE lines SET status=?, note=COALESCE(?, note), updated=? WHERE id=?",
             (status, body.get("note"), time.time(), lid))
+    if status == "rejected" or line["status"] == "rejected":
+        takes_changed()
     if status in ("approved", "rejected"):
         line = line_or_404(lid)
         note = f" ({body['note']})" if body.get("note") else ""
@@ -408,20 +420,55 @@ async def api_line_status(lid: str, request: Request):
 
 @app.post("/api/lines/{lid}/direction")
 async def api_line_direction(lid: str, request: Request):
-    """Edit spoken text / emotion / emo_alpha before (re)generating."""
+    """Edit what a line says and how: {spoken_text?, emotion?: {name: 0..1}, emo_alpha?} or {reset: true}.
+    Edits survive script re-imports; reset goes back to the script's version."""
     body = await request.json()
-    line_or_404(lid)
-    emotion = body.get("emotion")
-    if emotion is not None:
-        bad = [k for k in emotion if k not in EMOTIONS]
-        if bad:
-            raise HTTPException(400, f"unknown emotions {bad}")
-        emotion = {k: float(v) for k, v in emotion.items() if float(v) > 0}
-        emotion = json.dumps(emotion) if emotion else None
-    execute("""UPDATE lines SET spoken_text=COALESCE(?, spoken_text), emotion=COALESCE(?, emotion),
-               emo_alpha=COALESCE(?, emo_alpha), updated=? WHERE id=?""",
-            (body.get("spoken_text"), emotion, body.get("emo_alpha"), time.time(), lid))
-    return {"ok": True}
+    line = line_or_404(lid)
+    if body.get("reset"):
+        text, emotion, alpha, edited = line["script_text"] or line["spoken_text"], line["script_emotion"], line["script_alpha"], 0
+    else:
+        text = re.sub(r"\s+", " ", str(body.get("spoken_text", line["spoken_text"]))).strip()
+        if not re.search(r"\w", text):
+            raise HTTPException(400, "the line needs at least one word or sound effect")
+        if len(text) > 2000:
+            raise HTTPException(400, "the line is too long (2000 characters at most)")
+        rest = re.sub(r"\{(" + "|".join(speech.effects()) + r")\}", "", text)
+        stray = re.search(r"\{[^{}\s]*\}?|\}", rest)
+        if stray:
+            raise HTTPException(400, f"“{stray.group(0)}” is not a sound effect; use one of "
+                                     + ", ".join(f"{{{e}}}" for e in speech.effects()))
+        emotion, alpha, edited = line["emotion"], line["emo_alpha"], 1
+        try:
+            if "emotion" in body:
+                given = {k: float(v) for k, v in (body["emotion"] or {}).items()}
+                bad = [k for k, v in given.items() if k not in EMOTIONS or not 0 <= v <= 1]
+                if bad:
+                    raise HTTPException(400, f"bad emotion values: {bad}")
+                emotion = json.dumps({k: v for k, v in given.items() if v > 0}) if any(given.values()) else None
+            if body.get("emo_alpha") is not None:
+                alpha = min(1.0, max(0.0, float(body["emo_alpha"])))
+        except (TypeError, ValueError, AttributeError):
+            raise HTTPException(400, "emotion strengths must be numbers from 0 to 1")
+    changed = (text, emotion, alpha) != (line["spoken_text"], line["emotion"], line["emo_alpha"])
+    if changed or body.get("reset"):
+        now = time.time()
+        execute("""UPDATE lines SET spoken_text=?, emotion=?, emo_alpha=?, words=?, edited=?, updated=?
+                   WHERE id=?""", (text, emotion, alpha, len(text.split()), edited, now, lid))
+        log_event(f"Line {'reset to the script' if body.get('reset') else 'edited'}: “{text[:80]}”", source="review",
+                  character=line["character"])
+    return {"ok": True, "changed": changed, "spoken_text": text}
+
+
+@app.get("/api/lines/{lid}/row", response_class=HTMLResponse)
+def api_line_row(lid: str, who: int = 0):
+    """The line as shown in lists, so the page can refresh one line in place."""
+    line = attach_takes([line_or_404(lid)])[0]
+    line["slug"] = q1("SELECT slug FROM characters WHERE name=?", (line["character"],))["slug"]
+    return templates.env.get_template("_macros.html").module.line_row(line, show_character=bool(who))
+
+
+def takes_changed():
+    execute("INSERT OR REPLACE INTO meta VALUES ('takes_changed', ?)", (str(time.time()),))
 
 
 def store_take(lid, data, meta):
@@ -432,11 +479,11 @@ def store_take(lid, data, meta):
     with open(os.path.join(db.DATA_DIR, rel), "wb") as f:
         f.write(data)
     take_id = execute(
-        """INSERT INTO takes(line_id, file, seed, emotion, emo_alpha, duration, asr_text, wer, similarity, created)
-           VALUES (?,?,?,?,?,?,?,?,?,?)""",
+        """INSERT INTO takes(line_id, file, seed, emotion, emo_alpha, duration, asr_text, wer, similarity, created, spoken)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
         (lid, rel, meta.get("seed"), meta.get("emotion"), meta.get("emo_alpha"),
          meta.get("duration") or wav_duration(data), meta.get("asr_text"), meta.get("wer"), meta.get("similarity"),
-         time.time()))
+         time.time(), meta.get("spoken") or line["spoken_text"]))
     execute("UPDATE lines SET current_take=?, status='generated', updated=? WHERE id=?", (take_id, time.time(), lid))
     return take_id
 
@@ -451,6 +498,15 @@ async def api_upload_take(lid: str, file: UploadFile = File(...), meta: str = Fo
     return {"ok": True, "take_id": take_id}
 
 
+def speak_for(c, text, emotion, alpha, seed):
+    """One take of a line in a character's voice, with its sound effects."""
+    pitch = 1.0
+    if speech.SFX_TOKEN.search(text):
+        with open(voice_audio(c["slug"]).path, "rb") as f:
+            pitch = speech.pitch_factor(f.read())
+    return speech.speak_line(tts.speak, c["voice_name"], speech.unabbreviate(text), emotion, alpha, seed, pitch)[0]
+
+
 @app.post("/api/lines/{lid}/generate")
 async def api_generate(lid: str, request: Request):
     """Generate a new take on the TTS server with the character's saved voice (new random seed by default)."""
@@ -463,11 +519,12 @@ async def api_generate(lid: str, request: Request):
     emotion = json.loads(line["emotion"]) if line["emotion"] else None
     log_event(f"Generating a take: “{line['spoken_text'][:80]}”", character=c["name"])
     try:
-        data = await run_in_threadpool(tts.speak, c["voice_name"], line["spoken_text"], emotion, line["emo_alpha"], seed)
+        data = await run_in_threadpool(speak_for, c, line["spoken_text"], emotion, line["emo_alpha"], seed)
     except Exception as e:
         log_event(f"Take generation failed: {e}", level="error", character=c["name"])
         raise HTTPException(502, f"TTS server: {e}")
-    take_id = store_take(lid, data, dict(seed=seed, emotion=line["emotion"], emo_alpha=line["emo_alpha"]))
+    take_id = store_take(lid, data, dict(seed=seed, emotion=line["emotion"], emo_alpha=line["emo_alpha"],
+                                    spoken=line["spoken_text"]))
     return {"ok": True, "take_id": take_id, "seed": seed}
 
 
@@ -477,6 +534,7 @@ def api_set_current(lid: str, take_id: int):
     if not t:
         raise HTTPException(404)
     execute("UPDATE lines SET current_take=?, status='generated', updated=? WHERE id=?", (take_id, time.time(), lid))
+    takes_changed()
     return {"ok": True}
 
 
@@ -672,6 +730,7 @@ _release_state = {"building": False, "error": None, "progress": ""}
 def release_info():
     info = json.load(open(RELEASE_INFO, encoding="utf-8")) if os.path.exists(RELEASE_INFO) else None
     latest = (q1("SELECT COALESCE(MAX(created), 0) AS t FROM takes") or {}).get("t", 0)
+    latest = max(latest, float((q1("SELECT value FROM meta WHERE key='takes_changed'") or {}).get("value") or 0))
     ready = q1("SELECT COUNT(*) AS n FROM lines WHERE active=1 AND status IN ('generated','approved')")["n"]
     total = q1("SELECT COUNT(*) AS n FROM lines WHERE active=1")["n"]
     return dict(build=info, available=bool(info and os.path.exists(RELEASE_ZIP)),

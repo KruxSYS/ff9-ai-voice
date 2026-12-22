@@ -65,6 +65,9 @@
     {% for k in kinds %}<option {% if params.kind == k %}selected{% endif %}>{{ k }}</option>{% endfor %}</select>
   <select name="source"><option value="">All speaker sources</option>
     {% for s in sources %}<option {% if params.source == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+  <select name="edited"><option value="">Edited or not</option>
+    <option value="1" {% if params.edited == '1' %}selected{% endif %}>Edited by hand</option>
+    <option value="stale" {% if params.edited == 'stale' %}selected{% endif %}>Needs a new take</option></select>
   <button class="btn">Filter</button>
   <button type="button" class="btn" id="play-all">▶ Play all on page</button>
   <span class="muted">{{ total }} lines</span>

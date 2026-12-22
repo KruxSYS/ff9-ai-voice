@@ -109,5 +109,17 @@ def init():
         if "cast_by" not in cols:  # migration for databases created before cast_by existed
             con.execute("ALTER TABLE characters ADD COLUMN cast_by TEXT")
             con.execute("UPDATE characters SET cast_by='manual' WHERE voice_name IS NOT NULL")
+        cols = {r[1] for r in con.execute("PRAGMA table_info(lines)")}
+        if "edited" not in cols:  # manual edits from the web UI
+            con.execute("ALTER TABLE lines ADD COLUMN edited INTEGER DEFAULT 0")   # 1: keep the edit on re-import
+            con.execute("ALTER TABLE lines ADD COLUMN script_text TEXT")           # what the script says (for undo)
+            con.execute("ALTER TABLE lines ADD COLUMN script_emotion TEXT")
+            con.execute("ALTER TABLE lines ADD COLUMN script_alpha REAL")
+            con.execute("UPDATE lines SET edited=0, script_text=spoken_text, script_emotion=emotion, script_alpha=emo_alpha")
+        if "spoken" not in {r[1] for r in con.execute("PRAGMA table_info(takes)")}:
+            # The words each take was made with: tells when a line was changed after its take.
+            con.execute("ALTER TABLE takes ADD COLUMN spoken TEXT")
+            con.execute("""UPDATE takes SET (spoken, emotion, emo_alpha) = (SELECT spoken_text, emotion, emo_alpha FROM lines
+                           WHERE current_take=takes.id) WHERE id IN (SELECT current_take FROM lines)""")
         con.commit()
         con.close()

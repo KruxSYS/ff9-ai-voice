@@ -1,6 +1,7 @@
 """Import voice_lines.csv (from VoiceMod/tools/merge_speakers.py) into the studio database.
 
-Re-importing is safe: recordings keep their id (hash of character + text), status, takes and notes.
+Re-importing is safe: recordings keep their id (hash of character + text), status, takes and notes,
+and lines edited in the web UI keep the edited text and emotion.
 Recordings that disappear from the script are marked inactive, never deleted.
 """
 import collections
@@ -109,16 +110,22 @@ def run():
             emo_alpha = ov.get("emo_alpha") or rec.get("emo_alpha") or None
             con.execute(
                 """INSERT INTO lines(id, character, text, spoken_text, kind, source, speakers, order_key, occurrences,
-                                     words, emotion, emo_alpha, active, updated)
-                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,1,?)
-                   ON CONFLICT(id) DO UPDATE SET spoken_text=excluded.spoken_text, kind=excluded.kind,
+                                     words, emotion, emo_alpha, script_text, script_emotion, script_alpha, active, updated)
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,?)
+                   ON CONFLICT(id) DO UPDATE SET
+                   spoken_text=CASE WHEN lines.edited=1 THEN lines.spoken_text ELSE excluded.spoken_text END, kind=excluded.kind,
                    source=excluded.source, speakers=excluded.speakers, order_key=excluded.order_key,
                    occurrences=excluded.occurrences, words=excluded.words,
-                   emotion=COALESCE(excluded.emotion, lines.emotion), emo_alpha=COALESCE(excluded.emo_alpha, lines.emo_alpha),
+                   emotion=CASE WHEN lines.edited=1 THEN lines.emotion ELSE COALESCE(excluded.emotion, lines.emotion) END,
+                   emo_alpha=CASE WHEN lines.edited=1 THEN lines.emo_alpha
+                                  ELSE COALESCE(excluded.emo_alpha, lines.emo_alpha) END,
+                   script_text=excluded.script_text, script_emotion=COALESCE(excluded.script_emotion, lines.script_emotion),
+                   script_alpha=COALESCE(excluded.script_alpha, lines.script_alpha),
                    active=1""",
                 (rec["id"], rec["character"], rec["text"], sp, rec["kind"], rec["source"],
                  "; ".join(n for n, _ in rec["speakers"].most_common()), rec["order_key"], rec["occurrences"],
-                 len(sp.split()), emotion, float(emo_alpha) if emo_alpha else None, now))
+                 len(sp.split()), emotion, float(emo_alpha) if emo_alpha else None,
+                 sp, emotion, float(emo_alpha) if emo_alpha else None, now))
         con.execute("DELETE FROM targets")
         con.executemany("INSERT OR REPLACE INTO targets VALUES (?,?,?,?,?,?)", targets)
         con.execute("INSERT OR REPLACE INTO meta VALUES ('imported', ?)", (str(now),))

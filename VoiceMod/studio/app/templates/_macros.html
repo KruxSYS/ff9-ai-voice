@@ -16,7 +16,7 @@
 {%- endmacro %}
 
 {% macro line_row(l, show_character=False, scene=False) -%}
-<div class="line status-{{ l.status }}" data-id="{{ l.id }}" data-take="{{ l.take.id if l.take else '' }}">
+<div class="line status-{{ l.status }}" data-id="{{ l.id }}" data-take="{{ l.take.id if l.take else '' }}"{% if show_character %} data-who="1"{% endif %}>
   <div class="play">
     {% if l.take %}
       <button class="btn play-btn" data-src="/audio/take/{{ l.take.id }}" title="Play (space)">▶</button>
@@ -30,6 +30,8 @@
       {% if show_character %}<a class="who" href="/c/{{ l.slug }}">{{ l.character }}</a>{% endif %}
       <span class="pill status">{{ l.status }}</span>
       <span class="pill kind">{{ l.kind }}</span>
+      {% if l.edited %}<span class="pill edited" title="Edited by hand; script re-imports keep your version">edited</span>{% endif %}
+      {% if l.needs_take %}<span class="pill warn" title="The text or emotion changed after this take was made">needs a new take</span>{% endif %}
       {% if l.source and l.source != 'text' %}<span class="pill src src-{{ l.source }}" title="How the speaker was identified">{{ l.source }}</span>{% endif %}
       {% if l.speakers and l.speakers != l.character %}<span class="muted small">shown as {{ l.speakers }}</span>{% endif %}
       {% for k, v in l.emotion_dict.items() %}<span class="pill emo">{{ k }} {{ '%.1f'|format(v) }}</span>{% endfor %}
@@ -51,6 +53,7 @@
   <div class="actions">
     <button class="btn ok act" data-status="approved" title="Approve (A)" {% if not l.take %}disabled{% endif %}>✔</button>
     <button class="btn bad act" data-status="rejected" title="Reject with note (R)">✖</button>
+    <button class="btn edit-btn" title="Edit text, emotion and takes (E)">✎</button>
     <button class="btn gen-btn" title="Generate a new take (G)">↻</button>
     {% if l.take_count > 1 %}<span class="muted small">{{ l.take_count }} takes</span>{% endif %}
   </div>

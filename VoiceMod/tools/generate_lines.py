@@ -15,6 +15,8 @@ import concurrent.futures as cf
 import csv, hashlib, json, os, random, re, signal, subprocess, sys, threading, time, urllib.error, urllib.request, uuid
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "studio", "app"))
+import speech            # sound effects and pronunciation, shared with the studio
 import auto_cast as ac   # shared: words(), wer(), transcribe(), studio_post()  (reads argv for URL/log dir)
 
 MAX_TRIES = 3
@@ -109,84 +111,17 @@ def norm(s):
     return s
 
 
-# ---- real sound effects spliced into lines: "{belch}", "{cough} I'm dying to get back in the castle!"
-SFX_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sfx")
-SFX_TOKEN = re.compile(r"\{([a-z]+)\}")
-GAP_S = 0.12
 _pitch_cache = {}
 
 
-def decode(src, sr, af=None):
-    import numpy as np
-    cmd = ["ffmpeg", "-v", "error", "-i", "pipe:0" if isinstance(src, bytes) else src]
-    if af:
-        cmd += ["-af", af]
-    cmd += ["-ac", "1", "-ar", str(sr), "-f", "f32le", "-"]
-    out = subprocess.run(cmd, input=src if isinstance(src, bytes) else None, capture_output=True, check=True).stdout
-    return np.frombuffer(out, np.float32)
-
-
-def to_wav(audio, sr):
-    import io, wave, numpy as np
-    pcm = (np.clip(audio, -1, 1) * 32767).astype("<i2").tobytes()
-    buf = io.BytesIO()
-    with wave.open(buf, "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm)
-    return buf.getvalue()
-
-
 def sfx_pitch(character, slugs):
-    """Effects are adult recordings; raise them for high (child) voices so Eiko's yawn isn't a man's."""
     if character not in _pitch_cache:
-        import numpy as np
-        factor = 1.0
         try:
             with urllib.request.urlopen(f"{URL}/audio/voice/{slugs[character]}", timeout=60) as r:
-                a = decode(r.read(), 16000)
-            fr, hop, f0s = 640, 160, []
-            for i in range(0, len(a) - fr, hop):
-                x = a[i:i + fr] - a[i:i + fr].mean()
-                if np.sqrt((x ** 2).mean()) < 0.02:
-                    continue
-                c = np.correlate(x, x, "full")[fr - 1:]
-                k = 26 + int(np.argmax(c[26:266]))          # 60-600 Hz
-                if c[k] > 0.5 * c[0]:
-                    f0s.append(16000 / k)
-            if f0s and np.median(f0s) > 330:
-                factor = 1.3
+                _pitch_cache[character] = speech.pitch_factor(r.read())
         except Exception:
-            pass
-        _pitch_cache[character] = factor
+            _pitch_cache[character] = 1.0
     return _pitch_cache[character]
-
-
-def speak_line(voice, text, emotion, alpha, seed, pitch=1.0):
-    """Return (wav bytes, words to check). Text parts go to the TTS; {name} parts are effect recordings."""
-    import numpy as np
-    parts = SFX_TOKEN.split(text)
-    if len(parts) == 1:
-        return speak(voice, text, emotion, alpha, seed), text
-    pieces, words, sr = [], [], 24000
-    pitch *= random.Random(seed).uniform(0.94, 1.06)      # no two croaks exactly alike
-    for i, p in enumerate(parts):
-        if i % 2 == 0:
-            p = p.strip()
-            if not re.search(r"\w", p):
-                continue
-            wav = speak(voice, p, emotion, alpha, seed)
-            sr = int.from_bytes(wav[24:28], "little") if wav[:4] == b"RIFF" else sr
-            pieces.append(("tts", wav)); words.append(p)
-        else:
-            pieces.append(("sfx", os.path.join(SFX_DIR, p + ".ogg")))
-    audio, gap = [], np.zeros(int(GAP_S * sr), np.float32)
-    for kind, src in pieces:
-        if kind == "sfx" and not os.path.exists(src):
-            raise FileNotFoundError(f"missing sound effect {src}")
-        a = decode(src, sr) if kind == "tts" else decode(src, sr, f"asetrate={int(48000 * pitch)},aresample=48000")
-        if audio:
-            audio.append(gap)
-        audio.append(a)
-    return to_wav(np.concatenate(audio), sr), " ".join(words)
 
 
 def checkable(text):
@@ -223,9 +158,9 @@ def generate(rec, voices, redo=False):
         return "novoice"
     text = line["spoken_text"]
     emotion = json.loads(line["emotion"]) if line["emotion"] else None
-    has_sfx = bool(SFX_TOKEN.search(text))
+    has_sfx = bool(speech.SFX_TOKEN.search(text))
     pitch = sfx_pitch(character, SLUGS) if has_sfx else 1.0
-    words_only = SFX_TOKEN.sub(" ", text).strip()
+    words_only = speech.SFX_TOKEN.sub(" ", text).strip()
     check = checkable(words_only)
     tries = []
     for attempt in range(MAX_TRIES if re.search(r"\w", words_only) else 1):   # effect-only lines: one take
@@ -233,7 +168,7 @@ def generate(rec, voices, redo=False):
             return "stopped"
         seed = random.randint(1, 2**31 - 1)
         t0 = time.time()
-        wav, said = speak_line(voice, text, emotion, line["emo_alpha"], seed, pitch)
+        wav, said = speech.speak_line(speak, voice, speech.unabbreviate(text), emotion, line["emo_alpha"], seed, pitch)
         gen_s = time.time() - t0
         if check:
             s, w, rate, heard, dur = score(said, wav)

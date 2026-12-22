@@ -81,7 +81,7 @@ Everything except the voice server lives in [`VoiceMod/`](VoiceMod):
 | 3. Direction | Generic rewording of variable lines, speaker fixes and a per-line emotion tag, reviewed in story order | `tools/reword_todo.py`, `tools/emotion_todo.py` |
 | 4. Casting | A written voice description per character (the casting bible); main cast chosen by hand, the rest designed and picked automatically | `casting/bible.tsv`, `tools/auto_cast.py` |
 | 5. Generation | Each line synthesized with the character's voice and emotion, checked by Whisper (word error rate and pace), retried with new seeds when off | `tools/generate_lines.py` |
-| 6. Review | Web studio to browse characters and scenes, listen, approve or reject and regenerate lines, follow jobs live, and download the current build | `studio/` |
+| 6. Review | Web studio to browse characters and scenes, listen, edit what a line says and its emotion, approve or reject and regenerate lines, follow jobs live, and download the current build | `studio/` |
 | 7. Pack | Trim, loudness-normalise and encode to Ogg Vorbis at Memoria's paths | `studio/app/release.py`, `tools/export_mod.py` |
 
 Research notes (text formats, how Memoria plays voices, speaker identification, totals):

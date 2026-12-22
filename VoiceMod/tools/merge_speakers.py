@@ -13,6 +13,9 @@ Columns of voice_lines.csv:
 """
 import csv, os, re, sys, collections
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "studio", "app"))
+from speech import unabbreviate  # noqa: E402  (pronunciation fixes, shared with the studio)
+
 # Voice identity for speakers shown under several names / models.
 CHARACTER = {
     "Dagger": "Garnet", "Garnet": "Garnet", "Hooded Girl": "Garnet", "Princess Garnet": "Garnet",
@@ -188,45 +191,6 @@ def sfx_text(t):
     t = re.sub(r"(\}|!|\.\.\.)[.!]+", r"\1", t)       # "{cough}." / "Hic!!" after an inserted sound
     t = re.sub(r"^([“\"(]?)[\s,]+", r"\1", t)      # ", Please" left where an effect opened the line
     return re.sub(r"\s+", " ", t).strip()
-
-
-# The TTS server expands abbreviations before speaking: "No." -> "number", "Th-" -> "Thursday", "Mar." -> "March",
-# "c-" -> "see", and dots glued to the next word -> "dot dot dot". Spellings below were tested on the real voices.
-_STUTTER = re.compile(r"(?<![\w’'-])((?:(?:[bcdghjklmpqstw]|th)-)+)(?!kw)(?=([a-z]+))", re.I)
-
-
-def _stutter(m):
-    letters, word = m.group(1).split("-")[:-1], m.group(2)
-    if not word.lower().startswith(letters[0].lower()):
-        return m.group(0)
-    if letters[0].lower() == "th":
-        part = "tha"                                        # "Tha-Thanks"
-    else:
-        onset = re.match(r"[^aeiouy]*[aeiouy]", word, re.I)  # "Ca-can", "Do-Don’t", "Be-Behind"
-        part = onset.group(0).lower() if onset else word
-        part = "prin" if part == "pri" else part            # "Pri-" is read "pry"
-    return "".join((part.capitalize() if l[0].isupper() else part) + "-" for l in letters)
-
-
-# Screams: "Aaa" is expanded as AAA ("triple A"), "-gh" is read as "f", and long letter runs turn into gibberish.
-SCREAMS = [(r"\ba{3,}(?=-?choo)", "Ahh"), (r"\ba{3,}\b", "Ahhh"), (r"\ba{3,}r+gh+\b", "Ahhh"), (r"\bwa{3,}h*\b", "Waaah"),
-           (r"\bgra+g?h{1,}\b", "Graah"), (r"\bng?a{3,}\b", "Gaah"), (r"\bno{5,}\b", "Nooo"), (r"\bhe{3,}lp\b", "Help"),
-           (r"\bho{3,}ld\b", "Hold"), (r"\be{3,}k\b", "Eek"), (r"\bo+w{3,}ch\b", "Ow"), (r"\bughua+\b", "Uh-waaah")]
-
-
-def unabbreviate(t):
-    for pat, rep in SCREAMS:
-        t = re.sub(pat, rep, t, flags=re.I)
-    t = re.sub(r"\bNo\. ?(?=\d)", "Number ", t)              # Black Waltz No. 2
-    t = re.sub(r"\bNo\.+([!?])", r"No\1", t)
-    t = re.sub(r"\bNo\.+\s*(?=\w)", "No, ", t)              # "No... It’s nothing." -> "No, It’s nothing."
-    t = re.sub(r"\bNo\.+", "No", t)                         # a lone "No." (no stop, or it is "number" again)
-    t = t.replace("Mar...cus,", "Marcus...")
-    t = re.sub(r"\bTch\b", "Tsk", t)                        # read as the letters T-C-H
-    t = re.sub(r"\bHff\b", "Hah", t, flags=re.I)
-    t = re.sub(r"^1! 2! 3!", "One! Two! Three!", t)
-    t = _STUTTER.sub(_stutter, t)
-    return re.sub(r"(?<=\w)(\.{3,})(?=\w)", r"\1 ", t)       # "Man...it" -> "Man... it"
 
 
 def croaks(t):
