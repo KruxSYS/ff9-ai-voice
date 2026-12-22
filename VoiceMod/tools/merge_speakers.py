@@ -208,7 +208,15 @@ def _stutter(m):
     return "".join((part.capitalize() if l[0].isupper() else part) + "-" for l in letters)
 
 
+# Screams: "Aaa" is expanded as AAA ("triple A"), "-gh" is read as "f", and long letter runs turn into gibberish.
+SCREAMS = [(r"\ba{3,}(?=-?choo)", "Ahh"), (r"\ba{3,}\b", "Ahhh"), (r"\ba{3,}r+gh+\b", "Ahhh"), (r"\bwa{3,}h*\b", "Waaah"),
+           (r"\bgra+g?h{1,}\b", "Graah"), (r"\bng?a{3,}\b", "Gaah"), (r"\bno{5,}\b", "Nooo"), (r"\bhe{3,}lp\b", "Help"),
+           (r"\bho{3,}ld\b", "Hold"), (r"\be{3,}k\b", "Eek"), (r"\bo+w{3,}ch\b", "Ow"), (r"\bughua+\b", "Uh-waaah")]
+
+
 def unabbreviate(t):
+    for pat, rep in SCREAMS:
+        t = re.sub(pat, rep, t, flags=re.I)
     t = re.sub(r"\bNo\. ?(?=\d)", "Number ", t)              # Black Waltz No. 2
     t = re.sub(r"\bNo\.+([!?])", r"No\1", t)
     t = re.sub(r"\bNo\.+\s*(?=\w)", "No, ", t)              # "No... It’s nothing." -> "No, It’s nothing."

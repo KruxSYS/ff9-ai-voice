@@ -186,7 +186,7 @@ def checkable(text):
     return sum(w.startswith(("kw", "kup")) for w in ws) < len(ws) / 2   # chocobo / moogle noises
 
 
-MISREAD = re.compile(r"\b(number|thursday|dot dot|dot, dot)\b", re.I)   # abbreviations the TTS server expands
+MISREAD = re.compile(r"\b(number|thursday|triple|dot dot|dot, dot)\b", re.I)   # abbreviations the TTS server expands
 
 
 def score(text, wav):
