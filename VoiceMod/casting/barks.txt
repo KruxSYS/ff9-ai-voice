@@ -1,0 +1,130 @@
+# Battle shouts, written for this mod (not game text). character | moment | emotion code | lines separated by " / "
+# Moments and how often they play: tools/build_barks.py. No renameable names, no story spoilers.
+Zidane|start|h2|Alright, let's do this! / Heh, this won't take long. / Here we go! / You picked the wrong guy to mess with!
+Zidane|attack|a2|Take this! / Gotcha! / Too slow! / How about this?
+Zidane|steal|h2|Don't mind if I do! / I'll take that! / Finders keepers! / You won't be needing this.
+Zidane|skill|a2|Try this on for size! / Now for something special! / Watch closely!
+Zidane|hurt|s1|Ow! / Hey, that hurt! / Tsk, lucky shot.
+Zidane|bighit|f2|Whoa, that was close! / Okay, that one really hurt...
+Zidane|ko|s2|Sorry, guys... / I can't... move...
+Zidane|healed|h2|Thanks, I needed that! / Much better!
+Zidane|dodge|h2|Missed me! / Nice try!
+Zidane|cover|c2|I've got you! / Stay behind me!
+Zidane|trance|a3|That's it! Now I'm mad! / You asked for it!
+Zidane|revive|h1|I'm back! Did you miss me?
+Zidane|victory|h3|Piece of cake! / And that's how it's done! / Too easy! / We make a pretty good team!
+Zidane|flee|f1|Time to get out of here! / Let's scram!
+Vivi|start|f1|Oh no, here they come! / I... I'll do my best! / Um, okay. I'm ready! / Please be careful, everyone!
+Vivi|attack|f1|Go away! / Um... take this! / Hyah!
+Vivi|skill|a1|Here goes! / Burn, freeze, anything! / Please work! / I can do this!
+Vivi|hurt|f2|Ouch! / Oof! / That hurts...
+Vivi|bighit|f3|Aah! Somebody help! / I... I'm scared...
+Vivi|ko|s2|I'm sorry... / Everything's... getting dark...
+Vivi|healed|h1|Oh, thank you! / I feel better now.
+Vivi|dodge|u2|Whoa! That was scary! / Phew, it missed me!
+Vivi|trance|a2|I won't run away anymore! / What is this power?
+Vivi|revive|u1|Huh? I'm... okay?
+Vivi|victory|h2|We did it! / Did we really win? / Phew... I'm glad that's over. / Is everybody alright?
+Vivi|flee|f2|R-Run away! / Wait for me!
+Garnet|start|c2|Please, be careful, everyone! / I will fight, too! / I'm ready. / We mustn't lose here!
+Garnet|attack|a1|I won't hold back! / Take that! / Hyah!
+Garnet|skill|c2|Lend me your strength! / Hear my prayer! / I can help! / May the light protect us!
+Garnet|hurt|s1|Ah! / I'm alright... / That was careless of me.
+Garnet|bighit|f2|I... I can still stand! / No, not yet!
+Garnet|ko|s2|Forgive me... / I can't go on...
+Garnet|healed|h1|Thank you. I feel much better. / I'm grateful.
+Garnet|dodge|c1|Not this time! / That was close.
+Garnet|trance|c3|I can feel it... the power within me! / I will not be afraid!
+Garnet|revive|h1|Thank you... I can fight again.
+Garnet|victory|h2|We made it! / Is anyone hurt? / I'm getting better at this! / Thank goodness, it's over.
+Garnet|flee|f1|We have to go! / This way, quickly!
+Steiner|start|c2|Have at thee! / Stand back! I shall handle this! / In the name of Alexandria! / Prepare yourself, fiend!
+Steiner|attack|a2|Taste my blade! / Take that, knave! / Hah! / For the princess!
+Steiner|skill|a3|Behold, the sword of a true knight! / Feel my wrath! / This is my sworn duty!
+Steiner|hurt|a1|Only a scratch! / Grr, you dare! / My armor!
+Steiner|bighit|a2|I will not fall! / A formidable blow!
+Steiner|ko|s2|Your Highness... forgive me... / I have failed... in my duty...
+Steiner|healed|h1|I am in your debt! / Splendid! I am restored!
+Steiner|dodge|h1|Hah! Too predictable! / You shall not touch me!
+Steiner|cover|c3|Get behind me! / I shall be your shield!
+Steiner|trance|a3|My blood is boiling! / Now you shall face my full strength!
+Steiner|revive|c2|A knight does not fall so easily!
+Steiner|victory|h3|Victory is ours! / Hah hah! Justice prevails! / None can match a Knight of Pluto! / The enemy is vanquished!
+Steiner|flee|a1|This is a tactical retreat! / I do not flee! I merely withdraw!
+Freya|start|c2|Come, then. / Let us be done with this. / My spear is ready. / Do not let your guard down.
+Freya|attack|a2|Hyah! / Pierce! / You are open! / Hmph!
+Freya|skill|c3|Dragons, lend me your might! / Spirit of the dragon, awaken! / From the skies!
+Freya|hurt|a1|Tsk! / Not bad. / I have felt worse.
+Freya|bighit|a2|A worthy strike! / I must not fall here...
+Freya|ko|m2|So this is... my limit... / Forgive me, my homeland...
+Freya|healed|c1|You have my thanks. / That will do.
+Freya|dodge|c1|Too slow. / You cannot catch the wind.
+Freya|cover|c2|Leave this to me! / Stay back!
+Freya|trance|a3|The dragon's blood stirs within me! / Now you will see a dragon knight's fury!
+Freya|revive|c1|I am not finished yet.
+Freya|victory|c2|It is done. / You fought well. / Rest now. / Well done, everyone.
+Freya|flee|c1|We must withdraw! / There is no shame in retreat.
+Quina|start|h2|You look tasty! / Time for lunch! / I hungry! You come here! / Is food? Is not food?
+Quina|attack|h2|I tenderize you! / Fork time! / You hold still!
+Quina|eat|h3|I eat you now! / Yum, yum, yum! / Open wide!
+Quina|skill|h2|I learn this from dinner! / Secret recipe! / Taste this!
+Quina|hurt|s1|Ow! Not nice! / You hurt my tummy!
+Quina|bighit|f2|Aiya! I no want be the dinner!
+Quina|ko|s2|I still... so hungry... / No dessert...?
+Quina|healed|h2|Yummy! Thank you! / I feel full again!
+Quina|dodge|h1|You miss! Ha ha! / I faster than look!
+Quina|trance|h3|Now I REALLY hungry! / All you can eat!
+Quina|revive|h1|Is dinner ready?
+Quina|victory|h3|We win! Now we eat! / Is delicious victory! / Who want seconds? / That one was chewy!
+Quina|flee|f2|This food fight back! Run! / I come back with bigger fork!
+Eiko|start|h2|Leave it to me! / You're gonna be sorry! / Eiko's here, so don't worry! / Bring it on, you big meanie!
+Eiko|attack|a2|Take that! / Bonk! / That's what you get!
+Eiko|skill|h2|Watch me work my magic! / Ta-da! / Now you'll see what I can do! / Don't blink!
+Eiko|hurt|a1|Ow! How rude! / Hey! Pick on someone your own size!
+Eiko|bighit|s2|Ow, ow, ow! That's not fair!
+Eiko|ko|s2|I don't... wanna lose... / It hurts...
+Eiko|healed|h2|Yay! Thanks! / All better!
+Eiko|dodge|h2|Can't catch me! / Nyah nyah! You missed!
+Eiko|trance|a3|Now you've done it! / I'm really, really mad!
+Eiko|revive|h1|I'm okay! I'm a big girl!
+Eiko|victory|h3|Yay! We won! / Was I amazing or what? / That's girl power! / Aren't you glad I came along?
+Eiko|flee|f2|Run for it! / We're not losing! We're just leaving!
+Amarant|start|d1|Let's get this over with. / Hmph. Don't waste my time. / Stay out of my way. / You want to die that badly?
+Amarant|attack|a1|Weak. / Go down. / Out of my way.
+Amarant|skill|a2|This is how it's done. / Watch and learn. / You're finished.
+Amarant|hurt|d1|Hmph. / That all you got?
+Amarant|bighit|a2|Not bad... Now it's my turn. / You'll pay for that.
+Amarant|ko|d1|Unbelievable... / Hmph... what a joke...
+Amarant|healed|c1|I didn't ask for help. / Hmph. Fine.
+Amarant|dodge|d1|Pathetic. / Too slow.
+Amarant|cover|d1|Tsk, pay attention. / You owe me one.
+Amarant|trance|a3|Now you've made me angry. / No more games.
+Amarant|revive|d1|I'm not done with you.
+Amarant|victory|d1|What a waste of time. / Too easy. / Next. / Is that it?
+Amarant|flee|d1|This is boring. I'm leaving. / Not worth the effort.
+Blank|start|c1|Alright, let's get to work. / Try to keep up!
+Blank|attack|a2|Take this! / Got you!
+Blank|hurt|a1|Tsk! / That stings!
+Blank|ko|s1|Man... not like this...
+Blank|healed|c1|Thanks, I owe you one.
+Blank|victory|h2|Not bad, huh? / All in a day's work.
+Marcus|start|c2|Let's go! / Stay sharp!
+Marcus|attack|a2|Rrah! / Eat this!
+Marcus|hurt|a1|Ngh! / I can take it!
+Marcus|ko|s1|Sorry... it's up to you...
+Marcus|healed|c1|Thanks, pal.
+Marcus|victory|h2|That's that. / Good work, everybody!
+Cinna|start|h1|Lemme at 'em! / Hammer time!
+Cinna|attack|a2|Wham! / Take that!
+Cinna|hurt|s1|Ouch! / Watch it!
+Cinna|ko|s1|I shoulda stayed in bed...
+Cinna|healed|h1|Ahh, that hits the spot!
+Cinna|victory|h2|We showed 'em! / Now, who wants coffee?
+Beatrix|start|c2|You dare challenge me? / Stand aside, or fall.
+Beatrix|attack|a2|Know your place! / Fall before me!
+Beatrix|skill|c3|Witness my true skill! / By this sacred blade!
+Beatrix|hurt|d1|Is that your best? / Impudent!
+Beatrix|ko|m1|Impossible... I have been...
+Beatrix|healed|c1|You have my gratitude.
+Beatrix|cover|c2|I will protect you!
+Beatrix|victory|c2|As expected. / For Alexandria.

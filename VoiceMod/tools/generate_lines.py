@@ -153,7 +153,7 @@ def generate(rec, voices, redo=False):
     if not redo and line["status"] in ("generated", "approved"):
         return "skip"
     voice = voices.get(character)
-    if not voice:
+    if not voice and re.search(r"\w", speech.SFX_TOKEN.sub("", line["spoken_text"])):   # a pure sound needs no voice
         log(f"No voice for {character}; skipped “{line['spoken_text'][:60]}”", "warn", character)
         return "novoice"
     text = line["spoken_text"]

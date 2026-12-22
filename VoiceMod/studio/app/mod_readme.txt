@@ -37,10 +37,14 @@ Uninstall: remove "FF9AIVoice" from FolderNames (or delete the folder).
 
 Notes
 -----
-* Battle shouts / barks are not voiced yet; battle story dialogue is.
+* Battle shouts: party members call out at the start of a fight, when attacking, hurt, healed,
+  knocked out, in Trance and when they win. They are new lines written for this mod.
+  To hear fewer, lower the numbers in BattleVoiceEffects.txt (in this folder); to turn them
+  off, delete that file.
+* Signs, notices, prompts and tutorials are read by a narrator or the moogle giving the lesson.
 * Lines whose text contains a renameable name, a number or an item are reworded
   generically so they fit any playthrough.
-* Pure sound-effect text (heartbeats, bells, snoring) is not voiced.
+* Written sound effects (snoring, heartbeats, ribbits...) are played as real sounds.
 * voice_manifest.json lists every voice file and its speaker.
 
 Build: VERSION_PLACEHOLDER

@@ -18,6 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 MOD_NAME = "FF9AIVoice"
 SOUNDS = "StreamingAssets/Assets/Resources/Sounds"
 README = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mod_readme.txt")
+BATTLE_VOICES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mod_battle_voices.txt")
 CREDITS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mod_credits.txt")
 
 
@@ -86,6 +87,10 @@ def export(data, out, approved=False, scenes=None, progress=None):
              f"{time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime(summary['built']))}")
     with open(README, encoding="utf-8") as f, open(os.path.join(out, "README.txt"), "w", encoding="utf-8") as g:
         g.write(f.read().replace("VERSION_PLACEHOLDER", build).replace("\r\n", "\n").replace("\n", "\r\n"))
+    # When to play the battle shouts; Memoria looks for this file in the mod's root folder.
+    with open(BATTLE_VOICES, encoding="utf-8") as f, \
+            open(os.path.join(out, "BattleVoiceEffects.txt"), "w", encoding="utf-8", newline="\r\n") as g:
+        g.write(f.read())
     with open(CREDITS, encoding="utf-8") as f, open(os.path.join(out, "CREDITS.txt"), "w", encoding="utf-8") as g:
         g.write(f.read().replace("\r\n", "\n").replace("\n", "\r\n"))
     with open(manifest_path, "w", encoding="utf-8") as f:

@@ -11,9 +11,11 @@ Columns of voice_lines.csv:
   source     text | script-entry | script-model | battle-guess | none
   voice      yes | no | silent | letter   (whether this line needs audio)
 """
-import csv, os, re, sys, collections
+import csv, json, os, re, sys, collections
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "studio", "app"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_barks, emotion_todo  # noqa: E402
 from speech import unabbreviate  # noqa: E402  (pronunciation fixes, shared with the studio)
 
 # Voice identity for speakers shown under several names / models.
@@ -152,11 +154,39 @@ def apply_direction(out, d):
             r["emotion"], r["emo_alpha"] = emotion[r["voice_path"]]
 
 
+def add_system_text(out, d):
+    """Signs, prompts, notices and tutorials: who reads them and what is said (direction/system.csv, outside git)."""
+    p = os.path.join(d, "direction", "system.csv")
+    if not os.path.exists(p):
+        return
+    rows = {r["voice_path"]: r for r in csv.DictReader(open(p, encoding="utf-8"))}
+    for r in out:
+        s = rows.get(r["voice_path"])
+        if s and r["voice"] in ("no", "silent"):
+            r["speaker"], r["character"] = s["character"], CHARACTER.get(s["character"], s["character"])
+            r["voice"], r["source"], r["spoken"] = "yes", "system-text", s["spoken"]
+            r["emotion"], r["emo_alpha"] = tag(s["code"])
+
+
+def add_barks(out):
+    """Battle shouts written for the mod (casting/barks.txt); Memoria triggers them from BattleVoiceEffects.txt."""
+    for character, text, path, code, n in build_barks.rows():
+        emotion, alpha = tag(code)
+        out.append({**dict.fromkeys(out[0], ""), "kind": "bark", "zone": build_barks.ZONE, "msg": str(n), "speaker": character,
+                    "character": character, "source": "bark", "voice": "yes", "text": text, "voice_path": path,
+                    "spoken": text, "emotion": emotion, "emo_alpha": alpha})
+
+
+def tag(code):
+    vec, alpha = emotion_todo.parse_code(code)
+    return json.dumps(vec), alpha
+
+
 CHOCOBOS = {"Choco", "Chocobo Gold", "Chocobo Navy", "Chocobo Red"}
 
 
 # Sound effects written into the text (<BELCH!>, "Sniff.", "Zzz..."). A TTS voice reads the word aloud,
-# so body sounds become something a voice can act, and pure sound effects are not voiced at all.
+# so sounds are played from recordings, or spelled as something a voice can act.
 # Only stand-alone interjections are touched ("you'll crash the ship" stays). Character tics that are
 # meant to be said (Cid's gwok/ribbit, quacks, meows, kweh) are left alone.
 SFX_VOCAL = [                      # {name} = real recording from VoiceMod/sfx spliced in by generate_lines.py
@@ -168,9 +198,11 @@ SFX_VOCAL = [                      # {name} = real recording from VoiceMod/sfx s
     (r"pant", "Hah... hah..."),
     (r"huff|heave", "Hff... hff..."),
     (r"sigh", "Haah..."),
+    (r"sniff\w*", "{sniff}"), (r"z{2,}\w*", "{snore}"), (r"thump", "{heartbeat}"), (r"rustle", "{rustle}"),
+    (r"whisper", "{whisper}"), (r"wham", "{wham}"), (r"pow", "{pow}"), (r"whack", "{whack}"), (r"bam", "{bam}"),
+    (r"tinkle", "{trickle}"),      # Zidane and Vivi answering the call of nature
 ]
-SFX_DROP = r"sniff\w*|z{2,}\w*|thump|tinkle|wham|pow|whack|bam|rustle|whisper"
-_SFX_WORD = "|".join([p for p, _ in SFX_VOCAL] + [SFX_DROP])
+_SFX_WORD = "|".join(p for p, _ in SFX_VOCAL)
 _SFX_RUN = re.compile(rf"(?:(?<=^)|(?<=[.!?…,“\"(] ))((?:{_SFX_WORD})(?:[\s,.!?…-]+(?:{_SFX_WORD}))*)"
                       rf"(?:[.!?…]+(?=[\s”\")]|$)|(?=[”\")]|$))", re.I)   # must end the sentence
 
@@ -314,6 +346,8 @@ def main(d):
         if not r["spoken"]:
             r["spoken"] = default_spoken(r)
     apply_direction(out, d)
+    add_system_text(out, d)
+    add_barks(out)
     for r in out:
         if r["character"] in CHARACTER_ALPHA and r.get("emotion"):
             r["emo_alpha"] = CHARACTER_ALPHA[r["character"]]

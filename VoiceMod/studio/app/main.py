@@ -501,7 +501,7 @@ async def api_upload_take(lid: str, file: UploadFile = File(...), meta: str = Fo
 def speak_for(c, text, emotion, alpha, seed):
     """One take of a line in a character's voice, with its sound effects."""
     pitch = 1.0
-    if speech.SFX_TOKEN.search(text):
+    if speech.SFX_TOKEN.search(text) and c["voice_name"]:
         with open(voice_audio(c["slug"]).path, "rb") as f:
             pitch = speech.pitch_factor(f.read())
     return speech.speak_line(tts.speak, c["voice_name"], speech.unabbreviate(text), emotion, alpha, seed, pitch)[0]
@@ -513,7 +513,7 @@ async def api_generate(lid: str, request: Request):
     body = await request.json() if (await request.body()) else {}
     line = line_or_404(lid)
     c = q1("SELECT * FROM characters WHERE name=?", (line["character"],))
-    if not c["voice_name"]:
+    if not c["voice_name"] and re.search(r"\w", speech.SFX_TOKEN.sub("", line["spoken_text"])):
         raise HTTPException(400, "this character has no voice yet; cast one first")
     seed = int(body.get("seed", random.randint(1, 2**31 - 1)))
     emotion = json.loads(line["emotion"]) if line["emotion"] else None

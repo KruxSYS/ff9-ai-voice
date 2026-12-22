@@ -9,7 +9,7 @@
   <tbody>
   {% for z in zones %}
     <tr>
-      <td><a href="/s/{{ 'battle' if z.battle else 'field' }}/{{ z.zone }}">{{ z.zone }}</a></td>
+      <td><a href="/s/{{ 'battle' if z.battle else 'field' }}/{{ z.zone }}">{{ 'Battle shouts' if z.zone == '9000' else z.zone }}</a></td>
       <td>{{ 'battle' if z.battle else 'field' }}</td>
       <td class="num">{{ z.lines }}</td>
       <td class="num">{{ z.characters }}</td>
