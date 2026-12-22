@@ -12,7 +12,7 @@ For every recording (unique character + text) spoken in the scenes, in game orde
 Lines that already have a take are skipped unless --redo. Progress shows on the studio's live page.
 """
 import concurrent.futures as cf
-import csv, hashlib, json, os, random, re, signal, subprocess, sys, threading, time, urllib.request, uuid
+import csv, hashlib, json, os, random, re, signal, subprocess, sys, threading, time, urllib.error, urllib.request, uuid
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import auto_cast as ac   # shared: words(), wer(), transcribe(), studio_post()  (reads argv for URL/log dir)
@@ -42,16 +42,26 @@ def log(msg, level="info", character=None):
                                    "job_id": ac.JOB})
 
 
+def studio(req, timeout):
+    """Call the studio, waiting up to two minutes if it is restarting (a deploy refuses connections briefly)."""
+    for attempt in range(25):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.URLError as e:
+            if attempt == 24 or not isinstance(e.reason, (ConnectionRefusedError, ConnectionResetError)):
+                raise
+            time.sleep(5)
+
+
 def get(path):
-    with urllib.request.urlopen(URL + path, timeout=60) as r:
-        return json.loads(r.read())
+    return json.loads(studio(URL + path, 60))
 
 
 def post(path, body):
     req = urllib.request.Request(URL + path, method="POST", data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read() or b"{}")
+    return json.loads(studio(req, 60) or b"{}")
 
 
 def upload_take(lid, wav, meta):
@@ -61,8 +71,7 @@ def upload_take(lid, wav, meta):
              f"Content-Type: audio/wav\r\n\r\n".encode(), wav, f"\r\n--{boundary}--\r\n".encode()]
     req = urllib.request.Request(f"{URL}/api/lines/{lid}/takes", method="POST", data=b"".join(parts),
                                  headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return json.loads(r.read())["take_id"]
+    return json.loads(studio(req, 120))["take_id"]
 
 
 def speak(voice, text, emotion, alpha, seed):
