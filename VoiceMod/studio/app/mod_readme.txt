@@ -33,6 +33,9 @@ Install
      StopVoiceWhenDialogDismissed = 1      skipping a box stops its line
      AutoDismissDialogAfterCompletion = 1  boxes close when the line ends
 
+With the Memoria launcher instead: drop the zip onto the launcher window (or install it from the
+Mod Manager), activate "FF9 AI Voice", and say yes when it offers to turn voice acting on.
+
 Uninstall: remove "FF9AIVoice" from FolderNames (or delete the folder).
 
 Notes

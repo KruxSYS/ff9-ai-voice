@@ -56,6 +56,9 @@ Get `FF9AIVoice.zip` from the [Releases](../../releases/latest) page (about 480 
    Optional in `[VoiceActing]`: `Volume`, `StopVoiceWhenDialogDismissed = 1`,
    `AutoDismissDialogAfterCompletion = 1`.
 
+**With the Memoria launcher:** drop `FF9AIVoice.zip` onto the launcher window, activate "FF9 AI Voice", and say yes
+when it offers to turn voice acting on. No editing needed.
+
 To uninstall, remove `FF9AIVoice` from `FolderNames` or delete the folder.
 
 ## What is and isn't voiced
