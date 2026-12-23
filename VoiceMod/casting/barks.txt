@@ -4,7 +4,7 @@ Zidane|start|h2|Alright, let's do this! / Heh, this won't take long. / Here we g
 Zidane|attack|a2|Take this! / Gotcha! / Too slow! / How about this?
 Zidane|steal|h2|Don't mind if I do! / I'll take that! / Finders keepers! / You won't be needing this.
 Zidane|skill|a2|Try this on for size! / Now for something special! / Watch closely!
-Zidane|hurt|s1|Ow! / Hey, that hurt! / Tsk, lucky shot.
+Zidane|hurt|s1|Ow! / Hey, that hurt! / Heh, lucky shot.
 Zidane|bighit|f2|Whoa, that was close! / Okay, that one really hurt...
 Zidane|ko|s2|Sorry, guys... / I can't... move...
 Zidane|healed|h2|Thanks, I needed that! / Much better!
@@ -54,7 +54,7 @@ Steiner|flee|a1|This is a tactical retreat! / I do not flee! I merely withdraw!
 Freya|start|c2|Come, then. / Let us be done with this. / My spear is ready. / Do not let your guard down.
 Freya|attack|a2|Hyah! / Pierce! / You are open! / Hmph!
 Freya|skill|c3|Dragons, lend me your might! / Spirit of the dragon, awaken! / From the skies!
-Freya|hurt|a1|Tsk! / Not bad. / I have felt worse.
+Freya|hurt|a1|Hmph! / Not bad. / I have felt worse.
 Freya|bighit|a2|A worthy strike! / I must not fall here...
 Freya|ko|m2|So this is... my limit... / Forgive me, my homeland...
 Freya|healed|c1|You have my thanks. / That will do.
@@ -97,14 +97,14 @@ Amarant|bighit|a2|Not bad... Now it's my turn. / You'll pay for that.
 Amarant|ko|d1|Unbelievable... / Hmph... what a joke...
 Amarant|healed|c1|I didn't ask for help. / Hmph. Fine.
 Amarant|dodge|d1|Pathetic. / Too slow.
-Amarant|cover|d1|Tsk, pay attention. / You owe me one.
+Amarant|cover|d1|Hey, pay attention. / You owe me one.
 Amarant|trance|a3|Now you've made me angry. / No more games.
 Amarant|revive|d1|I'm not done with you.
 Amarant|victory|d1|What a waste of time. / Too easy. / Next. / Is that it?
 Amarant|flee|d1|This is boring. I'm leaving. / Not worth the effort.
 Blank|start|c1|Alright, let's get to work. / Try to keep up!
 Blank|attack|a2|Take this! / Got you!
-Blank|hurt|a1|Tsk! / That stings!
+Blank|hurt|a1|Agh! / That stings!
 Blank|ko|s1|Man... not like this...
 Blank|healed|c1|Thanks, I owe you one.
 Blank|victory|h2|Not bad, huh? / All in a day's work.
