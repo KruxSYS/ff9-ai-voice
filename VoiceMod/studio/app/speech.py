@@ -65,9 +65,14 @@ NAMES = [(r"\bIifa\b", "Eefa"),      # "EE-fa"; "Iifa" came out as "Tifa"
          (r"\bCid\b", "Sid")]       # now and then "Cid" was spelled out ("Regent City")
 
 
+ORDINALS = dict(zip("I II III IV V VI VII VIII IX".split(),
+                    "First Second Third Fourth Fifth Sixth Seventh Eighth Ninth".split()))
+
+
 def pronounce(t):
     """The text as sent to the voice: abbreviations, screams and stutters respelled, game names as they sound."""
     t = unabbreviate(t)
+    t = re.sub(r"\bCid (I(?=[,.])|II|III|IV|V|VI|VII|VIII|IX)\b", lambda m: "Cid the " + ORDINALS[m.group(1)], t)
     for pat, rep in NAMES:
         t = re.sub(pat, rep, t)
     return t
