@@ -88,7 +88,8 @@ def speak(voice, text, emotion, alpha, seed):
         return r.read()
 
 
-DIALECT = [(r"\b(?:tha-)+(?=th)", ""), (r"\b(?:([a-z]{1,4})-)+(?=\1)", ""),   # stutters: "ca-can", "tha-thanks"
+DIALECT = [(r"\b(?:eefa|efa|ifa|ipha|eva|effa|eepha)\b", "iifa"), (r"\bcid\b", "sid"),   # names as Whisper spells them
+           (r"\b(?:tha-)+(?=th)", ""), (r"\b(?:([a-z]{1,4})-)+(?=\1)", ""),   # stutters: "ca-can", "tha-thanks"
            (r"(?<!\w)'cause\b", "because"), (r"(?<!\w)'em\b", "them"), (r"\b(\w+)in'(?=[\s.,!?]|$)", r"\1ing"),
            (r"\bya\b", "you"), (r"\byer\b", "your"), (r"\bgonna\b", "going to"), (r"\bwanna\b", "want to"),
            (r"\bgotta\b", "got to"), (r"\bkinda\b", "kind of"), (r"\bdunno\b", "don't know"),
@@ -131,7 +132,7 @@ def checkable(text):
     return sum(w.startswith(("kw", "kup")) for w in ws) < len(ws) / 2   # chocobo / moogle noises
 
 
-MISREAD = re.compile(r"\b(number|thursday|triple|dot dot|dot, dot)\b", re.I)   # abbreviations the TTS server expands
+MISREAD = re.compile(r"\b(number|thursday|triple|tifa|dot dot|dot, dot)\b", re.I)   # abbreviations the TTS server expands
 
 
 def score(text, wav):
@@ -168,7 +169,7 @@ def generate(rec, voices, redo=False):
             return "stopped"
         seed = random.randint(1, 2**31 - 1)
         t0 = time.time()
-        wav, said = speech.speak_line(speak, voice, speech.unabbreviate(text), emotion, line["emo_alpha"], seed, pitch)
+        wav, said = speech.speak_line(speak, voice, speech.pronounce(text), emotion, line["emo_alpha"], seed, pitch)
         gen_s = time.time() - t0
         if check:
             s, w, rate, heard, dur = score(said, wav)

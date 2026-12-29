@@ -60,6 +60,19 @@ def unabbreviate(t):
     return re.sub(r"(?<=\w)(\.{3,})(?=\w)", r"\1 ", t)       # "Man...it" -> "Man... it"
 
 
+# Game names the voices get wrong. Applied only when speaking, so scripts and the studio keep the real spelling.
+NAMES = [(r"\bIifa\b", "Eefa"),      # "EE-fa"; "Iifa" came out as "Tifa"
+         (r"\bCid\b", "Sid")]       # now and then "Cid" was spelled out ("Regent City")
+
+
+def pronounce(t):
+    """The text as sent to the voice: abbreviations, screams and stutters respelled, game names as they sound."""
+    t = unabbreviate(t)
+    for pat, rep in NAMES:
+        t = re.sub(pat, rep, t)
+    return t
+
+
 def decode(src, sr, af=None):
     import numpy as np
     cmd = ["ffmpeg", "-v", "error", "-i", "pipe:0" if isinstance(src, bytes) else src]

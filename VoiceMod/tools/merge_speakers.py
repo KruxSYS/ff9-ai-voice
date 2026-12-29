@@ -109,7 +109,7 @@ def fix_battle(out, fixes_path=FIXES):
 
 
 # Overall emotion strength fixed per character (chosen by ear); everyone else keeps the strength of the line's tag.
-CHARACTER_ALPHA = {"Zidane": 1.0}
+CHARACTER_ALPHA = {"Zidane": 1.0, "Garnet": 1.0}
 
 
 def apply_direction(out, d):

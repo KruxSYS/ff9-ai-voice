@@ -504,7 +504,7 @@ def speak_for(c, text, emotion, alpha, seed):
     if speech.SFX_TOKEN.search(text) and c["voice_name"]:
         with open(voice_audio(c["slug"]).path, "rb") as f:
             pitch = speech.pitch_factor(f.read())
-    return speech.speak_line(tts.speak, c["voice_name"], speech.unabbreviate(text), emotion, alpha, seed, pitch)[0]
+    return speech.speak_line(tts.speak, c["voice_name"], speech.pronounce(text), emotion, alpha, seed, pitch)[0]
 
 
 @app.post("/api/lines/{lid}/generate")
