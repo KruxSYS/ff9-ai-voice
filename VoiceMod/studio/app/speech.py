@@ -62,6 +62,7 @@ def unabbreviate(t):
 
 # Game names the voices get wrong. Applied only when speaking, so scripts and the studio keep the real spelling.
 NAMES = [(r"\bIifa\b", "Eefa"),      # "EE-fa"; "Iifa" came out as "Tifa"
+         (r"\bWr-Wraly", "Ra-Rally"),   # Garnet trying out the dwarves' "Rally-ho"
          (r"\bCid\b", "Sid")]       # now and then "Cid" was spelled out ("Regent City")
 
 
@@ -73,6 +74,7 @@ def pronounce(t):
     """The text as sent to the voice: abbreviations, screams and stutters respelled, game names as they sound."""
     t = unabbreviate(t)
     t = re.sub(r"\bCid (I(?=[,.])|II|III|IV|V|VI|VII|VIII|IX)\b", lambda m: "Cid the " + ORDINALS[m.group(1)], t)
+    t = re.sub(r"\b1([,!.])\s*2([,!.])\s*3\b", r"One\1 two\2 three", t)      # a count read as letters otherwise
     for pat, rep in NAMES:
         t = re.sub(pat, rep, t)
     return t
