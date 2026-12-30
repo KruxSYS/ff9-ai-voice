@@ -2,7 +2,7 @@
 
 Usage: python3 -I eb_speakers.py <p0data7.bin> <memoria src> <hades-workshop/Source> <out dir>
 
-For every window opcode (WindowSync/Async 0x1F/0x20, WindowSyncEx/AsyncEx 0x95/0x96) we record
+Field maps and the world map (text zone 68) are both read. For every window opcode (WindowSync/Async 0x1F/0x20, WindowSyncEx/AsyncEx 0x95/0x96) we record
 the text id and the talker entry; the talker's model (SetModel 0x2F) names the character.
 Field map -> script name comes from Memoria FF9DBAll.EventDB, map -> text zone from
 EventEngineUtils.eventIDToMESID. Opcode/expression/model tables come from Hades Workshop
@@ -139,7 +139,7 @@ def main(bundle, memsrc, hwsrc, out):
     env = UnityPy.load(bundle)
     scripts = {}
     for path, obj in env.container.items():
-        m = re.search(r"/eventbinary/field/us/(evt_[^/]+)\.eb\.bytes$", path)
+        m = re.search(r"/eventbinary/(?:field|world)/us/(evt_[^/]+)\.eb\.bytes$", path)
         if m:
             d = obj.read()
             raw = d.m_Script

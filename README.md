@@ -68,10 +68,11 @@ To uninstall, remove `FF9AIVoice` from `FolderNames` or delete the folder.
 * **Battle shouts:** 299 new lines, written for this mod, for the eight party members and four guests: fight
   start, attacks, being hurt or healed, knock-outs, Trance, victory. Memoria plays them at random from
   `BattleVoiceEffects.txt` in the mod folder; lower its numbers to hear fewer, or delete it to turn them off.
-* **Signs and prompts:** notices, inscriptions, "Jump off the ladder?" and tutorials are read by a narrator or
-  the moogle giving the lesson.
-* **Not voiced:** lines that are only dots or a name you can change ("......", "Dagger..."), button-icon hints,
-  and debug text the game never shows.
+* **Signs and tutorials:** notices, inscriptions, letters and books are read by a narrator, tutorials by the
+  moogle giving the lesson.
+* **Not voiced:** messages you see over and over ("You got an item!", "You have a letter", button prompts,
+  yes/no questions, scores), scene titles, lines that are only dots or a name you can change ("......",
+  "Dagger..."), and text the game never shows.
 * **Reworded lines:** lines that show a renameable name, a number or an item at run time are reworded
   generically so the recording fits any playthrough.
 * **Sound effects:** written sounds (burps, coughs, snoring, heartbeats, punches, and Regent

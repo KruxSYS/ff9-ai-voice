@@ -52,6 +52,13 @@ battles) only need to be generated once and copied to each path: 18,436 files fr
    the enemy using the attack. The rest default to the scene's first enemy (1,752, mostly
    friendly monsters and bosses: correct in spot checks, but needs review).
 
+4. **Voices without a body** (359 boxes, assigned by hand): dreams, flashbacks and voices from nowhere (the
+   Iifa Tree, Garland in Memoria, Necron, Zidane's story in Black Mage Village) are opened by the map's
+   background script or by a dummy object, so there is no talker to read. The Japanese text, where each
+   character has their own way of speaking, settles who says what. `merge_speakers.py` writes every box that
+   a script shows but nobody speaks to `unspoken.csv`; only prompts, scene titles, scores and debug text
+   should be left there. The world map's scripts (text zone 68) are read as well.
+
 Voice identities merge one character's names and forms: Dagger/Garnet/Hooded Girl → Garnet;
 Regent Cid (human/oglop/frog) → Cid; Kuja/Trance Kuja → Kuja; Brahne/Queen Brahne → Brahne.
 

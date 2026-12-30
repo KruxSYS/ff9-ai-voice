@@ -44,7 +44,8 @@ Notes
   knocked out, in Trance and when they win. They are new lines written for this mod.
   To hear fewer, lower the numbers in BattleVoiceEffects.txt (in this folder); to turn them
   off, delete that file.
-* Signs, notices, prompts and tutorials are read by a narrator or the moogle giving the lesson.
+* Signs, notices, books and letters are read by a narrator, tutorials by the moogle giving the
+  lesson. Messages that repeat all the time (item pickups, button prompts, scores) stay silent.
 * Lines whose text contains a renameable name, a number or an item are reworded
   generically so they fit any playthrough.
 * Written sound effects (snoring, heartbeats, ribbits...) are played as real sounds.

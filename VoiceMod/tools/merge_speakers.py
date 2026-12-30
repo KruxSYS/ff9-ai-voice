@@ -38,7 +38,7 @@ CHARACTER = {
 SYSTEM_RE = re.compile(
     r"^(Received|Obtained|You have a letter|From to|Cannot carry|Error|debug|Test\b|Null\b|Skip FMV|"
     r"Party |Found |Nothing more|=|-|【|Got |Learned |.*(Gil|gil)\.?$)", re.I)
-NON_SPEAKING_MODELS = re.compile(r"^(Chest|Barrel|Book|Pickaxe|Palace Weight|Ticket|Gulug Stone|Save The Queen|Unexisting)")
+NON_SPEAKING_MODELS = re.compile(r"^(Chest|Barrel|Book|Pickaxe|Palace Weight|Ticket|Gulug Stone|Save The Queen|Unexisting|World )")
 
 
 FIXES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "casting", "speaker_fixes.csv")
@@ -271,6 +271,23 @@ def default_spoken(r):
     return text
 
 
+def report_unspoken(out, refs, d):
+    """List texts a script does show but nobody speaks (unspoken.csv).
+
+    Scenes run by the map's background script (dreams, flashbacks, voices from nowhere) have no talker on
+    screen, so the speaker cannot be read from the script: give those lines a voice in direction/system.csv.
+    What should be left here is prompts, scene titles, item notices and debug text.
+    """
+    rows = [r for r in out if r["voice"] == "no" and r["source"] == "none" and refs.get((r["zone"], r["msg"]))
+            and re.search(r"[a-z]{2}", r["text"])]
+    with open(os.path.join(d, "unspoken.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["voice_path", "scripts", "text"])
+        for r in rows:
+            w.writerow([r["voice_path"], " ".join(sorted({x["script"] for x in refs[(r["zone"], r["msg"])]})), r["text"]])
+    print("shown but not spoken:", len(rows), "boxes,", len({r["text"] for r in rows}), "texts (see unspoken.csv)")
+
+
 def main(d):
     lines = list(csv.DictReader(open(os.path.join(d, "lines.csv"), encoding="utf-8")))
     refs = collections.defaultdict(list)
@@ -355,6 +372,8 @@ def main(d):
             r["spoken"] = tts_text(r)
             if not re.search(r"\w", r["spoken"]):
                 r["voice"] = "silent"
+
+    report_unspoken(out, refs, d)
 
     with open(os.path.join(d, "voice_lines.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0].keys()))
